@@ -121,7 +121,7 @@ def body_lines(repo: dict) -> list[str]:
     return lines
 
 
-def build_card(data: dict, run_url: str | None) -> dict:
+def build_card(data: dict, run_url: str | None, zh_summary: str | None = None) -> dict:
     picked = [r for r in data.get("repos", []) if interesting(r)]
     tier = data.get("tier", "all")
     window = data.get("window_days", 7)
@@ -142,6 +142,18 @@ def build_card(data: dict, run_url: str | None) -> dict:
     elements: list[dict] = [
         {"tag": "div", "text": {"tag": "lark_md", "content": summary}}
     ]
+
+    if zh_summary:
+        elements.append(
+            {
+                "tag": "div",
+                "text": {
+                    "tag": "lark_md",
+                    "content": f"**一句话看懂**：{zh_summary}",
+                },
+            }
+        )
+        elements.append({"tag": "hr"})
 
     if not picked:
         elements.append(
@@ -216,10 +228,21 @@ def post(webhook: str, payload: dict, secret: str | None) -> tuple[int, str]:
         return exc.code, exc.read().decode("utf-8", "replace")
 
 
+def read_summary(path: str | None) -> str | None:
+    if not path or not os.path.exists(path):
+        return None
+    try:
+        text = open(path, encoding="utf-8").read().strip()
+    except OSError:
+        return None
+    return text or None
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--radar", default="out/radar.json")
     ap.add_argument("--run-url", default=None)
+    ap.add_argument("--summary", default=None, help="中文摘要文件（zh_summary.py 生成）")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--force", action="store_true", help="即使没有新增也发一条")
     args = ap.parse_args()
@@ -236,7 +259,7 @@ def main() -> int:
         print("本期无新增版本，按规则不推送（要强制发加 --force）")
         return 0
 
-    payload = build_card(data, args.run_url)
+    payload = build_card(data, args.run_url, zh_summary=read_summary(args.summary))
 
     if args.dry_run:
         print(json.dumps(payload, ensure_ascii=False, indent=2))

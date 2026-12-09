@@ -32,6 +32,7 @@ on:
 
 permissions:
   contents: write   # 需要把结果推到 data 分支，给站点服务器上的匹配脚本读
+  models: read      # 中文摘要走 GitHub Models，用仓库自带 token，不额外存密钥
 
 jobs:
   radar:
@@ -78,6 +79,16 @@ jobs:
         if: always()
         run: |
           if [ -f out/radar.md ]; then cat out/radar.md >> "$GITHUB_STEP_SUMMARY"; fi
+
+      # 中文摘要：几个项目的破坏性变更压成两三句中文，贴在卡片顶部。
+      # 拿不到模型就退化成按类目计数的规则摘要，不影响后面的推送。
+      - name: 生成中文摘要
+        if: always()
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 scripts/zh_summary.py --radar out/radar.json --out out/summary.txt
 
       # 把结果发布到 data 分支（只保留最新一次，force push），
       # 站点服务器上的 radar_match.py 直接读 raw 地址做站内命中检索
@@ -127,4 +138,4 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -euo pipefail
-          python3 scripts/feishu_push.py --radar out/radar.json --run-url "$RUN_URL"
+          python3 scripts/feishu_push.py --radar out/radar.json --run-url "$RUN_URL" --summary out/summary.txt
