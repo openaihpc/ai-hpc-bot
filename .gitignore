@@ -1,0 +1,8 @@
+# 本地私有清单（例如只在自己机器上观察、不进公开仓库的仓库）
+config/*.private.json
+config/upstreams.local.json
+
+# 本地跑出来的产物
+out/
+out_local/
+__pycache__/

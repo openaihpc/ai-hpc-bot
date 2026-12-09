@@ -1,0 +1,88 @@
+name: upstream-radar
+
+# 上游发布雷达：只做事实采集。
+# 输出 out/radar.json（给下游消费）+ out/radar.md（Job Summary 里直接看）。
+# 不写文章、不调模型、不碰站点仓库。
+#
+# 两个档位：
+#   core  — 站点主线仓库，每天扫（Slurm / NCCL / vLLM / PyTorch …）
+#   watch — 相关但低频，每周日扫（观测性、科学计算、开发环境 …）
+
+on:
+  schedule:
+    # UTC 16:00 = 北京次日 00:00，赶在站点 01:00 的内容窗口之前
+    - cron: '0 16 * * *'
+    # UTC 17:00 周日 = 北京周一 01:00，错开一小时避免同时跑
+    - cron: '0 17 * * 0'
+  workflow_dispatch:
+    inputs:
+      tier:
+        description: '档位：core / watch / all'
+        type: choice
+        options: [core, watch, all]
+        default: core
+      days:
+        description: '回看天数'
+        default: '7'
+        required: false
+      only:
+        description: '只跑单个仓库（owner/repo），留空跑整个档位'
+        default: ''
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 判定档位
+        id: pick
+        env:
+          INPUT_TIER: ${{ inputs.tier }}
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          set -euo pipefail
+          if [ -n "${INPUT_TIER:-}" ]; then
+            tier="$INPUT_TIER"
+          elif [ "${SCHEDULE:-}" = "0 17 * * 0" ]; then
+            tier="watch"
+          else
+            tier="core"
+          fi
+          echo "tier=$tier" >> "$GITHUB_OUTPUT"
+          echo "本次档位：$tier"
+
+      - name: 采集上游发布
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DAYS: ${{ inputs.days }}
+          ONLY: ${{ inputs.only }}
+          TIER: ${{ steps.pick.outputs.tier }}
+        run: |
+          set -euo pipefail
+          ARGS=(--config config/upstreams.json --out out --days "${DAYS:-7}" --tier "$TIER")
+          if [ -n "${ONLY:-}" ]; then ARGS+=(--only "$ONLY"); fi
+          python3 scripts/upstream_radar.py "${ARGS[@]}"
+
+      # 采集失败也要把已有报告贴进 Summary，便于判断卡在哪一步
+      - name: 写入 Job Summary
+        if: always()
+        run: |
+          if [ -f out/radar.md ]; then cat out/radar.md >> "$GITHUB_STEP_SUMMARY"; fi
+
+      - name: 上传产物
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: radar-${{ steps.pick.outputs.tier }}-${{ github.run_number }}
+          path: out/
+          retention-days: 30

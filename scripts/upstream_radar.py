@@ -1,0 +1,310 @@
+#!/usr/bin/env python3
+"""upstream_radar.py — 采集上游仓库最近的发布与提交，输出结构化 JSON 与可读摘要。
+
+设计原则：只做"事实采集"，不做判断、不调模型、不写文章。
+输出 two files:
+  radar.json  给下游（Agent / 脚本）消费的结构化事实
+  radar.md    给人看的摘要，可直接贴进 GitHub Job Summary
+
+用法:
+  python3 upstream_radar.py --config config/upstreams.json --out out --days 7
+  python3 upstream_radar.py --only vllm-project/vllm --days 14
+需要: GITHUB_TOKEN 环境变量（公共只读 token 即可，避免 60 次/小时限流）
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.request
+from datetime import datetime, timedelta, timezone
+
+API = "https://api.github.com"
+UA = "ai-hpc-radar/1.0 (+https://ai-hpc.org)"
+FLAG_WORDS = ("breaking change", "breaking:", "deprecat", "no longer", "removed", "revert")
+
+
+def http_json(path: str, token: str | None, retries: int = 2):
+    url = path if path.startswith("http") else API + path
+    headers = {
+        "User-Agent": UA,
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+    }
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    for attempt in range(retries + 1):
+        try:
+            req = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            if e.code in (403, 429) and attempt < retries:
+                wait = int(e.headers.get("Retry-After") or 30)
+                print(f"  ! 限流 {e.code}，等待 {wait}s 后重试", file=sys.stderr)
+                time.sleep(wait)
+                continue
+            raise
+        except urllib.error.URLError as e:
+            if attempt < retries:
+                time.sleep(5)
+                continue
+            raise RuntimeError(f"网络错误: {e}") from e
+    raise RuntimeError("unreachable")
+
+
+def clean(text: str, limit: int = 1200) -> str:
+    if not text:
+        return ""
+    t = re.sub(r"<!--.*?-->", " ", text, flags=re.S)
+    t = re.sub(r"!\[[^\]]*\]\([^)]*\)", " ", t)
+    t = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", t)
+    t = re.sub(r"<[^>]{1,40}>", " ", t)
+    t = re.sub(r"[`#>|]+", " ", t)
+    t = re.sub(r"\s+", " ", t).strip()
+    return t[:limit]
+
+
+def flags_of(body: str) -> list[str]:
+    low = (body or "").lower()
+    return [w for w in FLAG_WORDS if w in low]
+
+
+NOISE_PREFIX = (
+    "merge ", "merge pull request", "chore", "build(deps)", "bump ", "ci:",
+    "docs:", "test:", "style:", "revert \"merge", "update submodule",
+)
+
+
+def pick_commits(commits: list[dict], limit: int = 5) -> list[dict]:
+    """从提交列表里挑有信息量的几条，滤掉 merge / chore / 依赖升级一类的噪声。"""
+    picked, seen = [], set()
+    for want_noise in (False, True):          # 先挑实质提交，不够再退回全部
+        for c in commits:
+            msg = clean(((c.get("commit") or {}).get("message") or "").split("\n")[0], 160)
+            low = msg.lower()
+            is_noise = low.startswith(NOISE_PREFIX)
+            if is_noise != want_noise:
+                continue
+            key = re.sub(r"\W+", "", low)[:60]
+            if not msg or key in seen:
+                continue
+            seen.add(key)
+            picked.append({
+                "sha": (c.get("sha") or "")[:8],
+                "date": ((c.get("commit") or {}).get("author") or {}).get("date", "")[:10],
+                "message": msg,
+                "url": c.get("html_url"),
+            })
+            if len(picked) >= limit:
+                return picked
+    return picked
+
+
+def parse_ts(value: str | None) -> datetime | None:
+    if not value:
+        return None
+    return datetime.strptime(value.replace("Z", "+0000"), "%Y-%m-%dT%H:%M:%S%z")
+
+
+def collect(repo: str, group: str, since: datetime, token: str | None,
+            tier: str = "core", meta_extra: dict | None = None) -> dict:
+    print(f"-> {repo}")
+    entry = {"repo": repo, "group": group, "tier": tier, "status": "error", "error": None,
+             "stars": None, "new_releases": [], "commits": {"count": 0, "samples": []}}
+    if meta_extra:
+        entry.update(meta_extra)
+    try:
+        meta = http_json(f"/repos/{repo}", token)
+        entry["stars"] = meta.get("stargazers_count")
+        entry["description"] = (meta.get("description") or "").strip()
+
+        releases = http_json(f"/repos/{repo}/releases?per_page=20", token)
+        recent = []
+        for rel in releases:
+            if rel.get("draft"):
+                continue
+            ts = parse_ts(rel.get("published_at") or rel.get("created_at"))
+            if ts and ts >= since:
+                body = rel.get("body") or ""
+                recent.append({
+                    "tag": rel.get("tag_name"),
+                    "name": (rel.get("name") or "").strip(),
+                    "published_at": ts.strftime("%Y-%m-%d"),
+                    "url": rel.get("html_url"),
+                    "prerelease": bool(rel.get("prerelease")),
+                    "flags": flags_of(body),
+                    "summary": clean(body, 900),
+                })
+        entry["new_releases"] = recent
+        entry["status"] = "releases" if recent else "no-release"
+
+        # 窗口内没发版，也把"最后一次发版是哪版"带上，避免把"安静"误读成"死项目"
+        if not recent and releases:
+            latest = next((r for r in releases if not r.get("draft")), None)
+            if latest:
+                ts = parse_ts(latest.get("published_at") or latest.get("created_at"))
+                entry["latest_release"] = {
+                    "tag": latest.get("tag_name"),
+                    "published_at": ts.strftime("%Y-%m-%d") if ts else None,
+                    "url": latest.get("html_url"),
+                }
+
+        if not recent:
+            commits = http_json(
+                f"/repos/{repo}/commits?since={since.strftime('%Y-%m-%dT%H:%M:%SZ')}&per_page=50",
+                token,
+            )
+            entry["commits"]["count"] = len(commits)
+            entry["commits"]["truncated"] = len(commits) >= 50
+            entry["commits"]["samples"] = pick_commits(commits, 4)
+            if commits:
+                entry["status"] = "commits"
+    except urllib.error.HTTPError as e:
+        entry["error"] = f"HTTP {e.code}"
+        print(f"  ! {e.code}", file=sys.stderr)
+    except Exception as e:  # noqa: BLE001
+        entry["error"] = str(e)
+        print(f"  ! {e}", file=sys.stderr)
+    return entry
+
+
+def render_md(data: dict) -> str:
+    lines = [
+        f"# 上游发布雷达 · {data['window_days']} 天窗口",
+        "",
+        f"{data['generated_at']} 生成 · tier={data.get('tier', 'all')} · "
+        f"覆盖 {len(data['repos'])} 个仓库 · "
+        f"新增发布 {data['stats']['release_repos']} 个仓库 / 共 {data['stats']['releases']} 个版本",
+        "",
+        "> 本文件只做事实采集：版本号、发布时间、官方说明摘录。是否值得写、怎么写，由人判断。",
+        "",
+    ]
+    order, buckets = [], {}
+    for item in data["repos"]:
+        g = item["group"]
+        if g not in buckets:
+            buckets[g] = []
+            order.append(g)
+        buckets[g].append(item)
+
+    for g in order:
+        lines.append(f"## {g}")
+        lines.append("")
+        for item in buckets[g]:
+            star = f"★{item['stars'] / 1000:.1f}k" if item.get("stars") else "★?"
+            m = item.get("mentions")
+            if m:
+                star += f" · 站点提及 {m} 次"
+            elif m == 0:
+                star += " · 站点未展开"
+            ch = item.get("chapters")
+            if ch:
+                star += f" · {ch}"
+            last = item.get("latest_release")
+            last_txt = f"，最新 `{last['tag']}`（{last['published_at']}）" if last else ""
+            if item["status"] == "releases":
+                head = f"- **{item['repo']}** {star} — 新增 {len(item['new_releases'])} 个版本"
+            elif item["status"] == "commits":
+                n = item["commits"]["count"]
+                n_txt = f"{n}+" if item["commits"].get("truncated") else str(n)
+                head = f"- **{item['repo']}** {star} — 无新版，{n_txt} 次提交{last_txt}"
+            elif item["status"] == "no-release":
+                head = f"- **{item['repo']}** {star} — 窗口内无动静{last_txt}"
+            else:
+                head = f"- **{item['repo']}** {star} — ⚠️ 采集失败（{item['error']}）"
+            lines.append(head)
+            for rel in item["new_releases"][:4]:
+                tag = rel["tag"] or ""
+                flag = f" `{'/'.join(rel['flags'])}`" if rel["flags"] else ""
+                pre = " (pre)" if rel["prerelease"] else ""
+                lines.append(f"  - `{tag}`{pre} {rel['published_at']} — {rel['summary'][:200]}{flag}")
+            for c in item["commits"]["samples"][:3]:
+                lines.append(f"  - {c['date']} `{c['sha']}` {c['message']}")
+        lines.append("")
+    return "\n".join(lines)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--config", default="config/upstreams.json")
+    ap.add_argument("--out", default="out")
+    ap.add_argument("--days", type=int, default=None)
+    ap.add_argument("--only", default=None)
+    ap.add_argument("--tier", default="all", choices=["all", "core", "watch"],
+                    help="core=每日主线，watch=每周观察，all=全部")
+    args = ap.parse_args()
+
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if not token:
+        print("! 未设置 GITHUB_TOKEN，将受 60 次/小时限流", file=sys.stderr)
+
+    cfg = {}
+    if os.path.exists(args.config):
+        with open(args.config, encoding="utf-8") as fh:
+            cfg = json.load(fh)
+    else:
+        print(f"! 配置不存在: {args.config}", file=sys.stderr)
+
+    days = args.days or cfg.get("days", 7)
+    since = datetime.now(timezone.utc) - timedelta(days=days)
+    all_repos = cfg.get("repos", [])
+    repos = all_repos
+    if args.tier != "all":
+        repos = [r for r in repos if r.get("tier", "core") == args.tier]
+        if not repos:
+            print(f"! 配置里没有 tier={args.tier} 的仓库", file=sys.stderr)
+            return 2
+    if args.only:
+        # --only 走全量配置查，避免手动冒烟测试时被档位误伤
+        picked = [r for r in all_repos if r["repo"] == args.only]
+        if not picked:
+            print(f"! 配置里没有 {args.only}，先看 config/upstreams.json", file=sys.stderr)
+            return 2
+        tier_of = picked[0].get("tier", "core")
+        if args.tier != "all" and tier_of != args.tier:
+            print(f"! {args.only} 属于 tier={tier_of}，本次按单仓库跑，忽略 --tier {args.tier}",
+                  file=sys.stderr)
+        repos = picked
+
+    results = [
+        collect(
+            r["repo"], r.get("group", "其他"), since, token,
+            tier=r.get("tier", "core"),
+            meta_extra={k: r[k] for k in ("chapters", "mentions", "note") if k in r},
+        )
+        for r in repos
+    ]
+
+    stats = {
+        "releases": sum(len(r["new_releases"]) for r in results),
+        "release_repos": sum(1 for r in results if r["new_releases"]),
+        "errors": sum(1 for r in results if r["status"] == "error"),
+    }
+    data = {
+        "generated_at": datetime.now(timezone.utc).astimezone().strftime("%Y-%m-%d %H:%M %z"),
+        "since": since.strftime("%Y-%m-%d"),
+        "window_days": days,
+        "tier": args.tier,
+        "stats": stats,
+        "repos": results,
+    }
+
+    os.makedirs(args.out, exist_ok=True)
+    with open(os.path.join(args.out, "radar.json"), "w", encoding="utf-8") as fh:
+        json.dump(data, fh, ensure_ascii=False, indent=2)
+    md = render_md(data)
+    with open(os.path.join(args.out, "radar.md"), "w", encoding="utf-8") as fh:
+        fh.write(md)
+    print(md)
+    print(f"\n写入 {args.out}/radar.json 与 radar.md")
+    # 全部失败才报错，个别仓库不可达不算失败
+    return 1 if stats["errors"] == len(results) else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
