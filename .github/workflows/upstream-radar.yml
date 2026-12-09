@@ -90,6 +90,7 @@ jobs:
       # 推飞书：没有新增版本的时段不发消息，避免打扰
       - name: 推送到飞书
         if: always()
+        continue-on-error: true   # 推送失败不影响采集结论，数据已在 Artifact 里
         env:
           FEISHU_WEBHOOK: ${{ secrets.FEISHU_WEBHOOK }}
           FEISHU_SECRET: ${{ secrets.FEISHU_SECRET }}
