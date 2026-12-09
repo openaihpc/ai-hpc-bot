@@ -14,6 +14,7 @@
 from __future__ import annotations
 
 import argparse
+import difflib
 import json
 import os
 import re
@@ -263,7 +264,13 @@ def main() -> int:
         # --only 走全量配置查，避免手动冒烟测试时被档位误伤
         picked = [r for r in all_repos if r["repo"] == args.only]
         if not picked:
-            print(f"! 配置里没有 {args.only}，先看 config/upstreams.json", file=sys.stderr)
+            # 手填仓库名容易打错（少个斜杠、字母漏字），给个最像的候选
+            guess = difflib.get_close_matches(
+                args.only, [r["repo"] for r in all_repos], n=3, cutoff=0.5
+            )
+            hint = f"，是不是想填 {' / '.join(guess)}？" if guess else ""
+            print(f"! 配置里没有 {args.only!r}{hint}（完整清单见 config/upstreams.json）",
+                  file=sys.stderr)
             return 2
         tier_of = picked[0].get("tier", "core")
         if args.tier != "all" and tier_of != args.tier:
