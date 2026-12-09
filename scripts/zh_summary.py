@@ -18,6 +18,7 @@ import urllib.request
 
 ENDPOINT = "https://models.github.ai/inference/chat/completions"
 MODEL = "openai/gpt-4o-mini"
+LAST_ERROR = ""
 MAX_REPOS = 6
 MAX_ITEM = 220
 
@@ -70,6 +71,7 @@ def material_of(repos: list[dict]) -> str:
 
 
 def ask_model(material: str, token: str) -> str | None:
+    global LAST_ERROR
     body = {
         "model": MODEL,
         "messages": [
@@ -94,8 +96,11 @@ def ask_model(material: str, token: str) -> str | None:
         text = (data["choices"][0]["message"]["content"] or "").strip()
         return text.replace("\n", " ").strip() or None
     except urllib.error.HTTPError as exc:
-        print(f"! 模型返回 {exc.code}: {exc.read().decode('utf-8', 'replace')[:200]}", file=sys.stderr)
+        body = exc.read().decode("utf-8", "replace")[:300]
+        LAST_ERROR = f"HTTP {exc.code}: {body}"
+        print(f"! 模型返回 {exc.code}: {body}", file=sys.stderr)
     except Exception as exc:  # noqa: BLE001
+        LAST_ERROR = f"{type(exc).__name__}: {exc}"
         print(f"! 模型调用失败: {exc}", file=sys.stderr)
     return None
 
@@ -155,6 +160,13 @@ def main() -> int:
     if not text:
         text = fallback(repos)
         print("用规则摘要兜底")
+        if LAST_ERROR:
+            err_path = os.path.join(os.path.dirname(args.out) or ".", "summary.err")
+            try:
+                with open(err_path, "w", encoding="utf-8") as fh:
+                    fh.write(LAST_ERROR + "\n")
+            except OSError:
+                pass
 
     if args.dry_run:
         print(text)

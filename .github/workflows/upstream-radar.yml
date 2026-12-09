@@ -104,6 +104,7 @@ jobs:
           cp out/radar.json "$work/latest-${TIER}.json"
           [ -f out/radar.md ] && cp out/radar.md "$work/latest-${TIER}.md"
           [ -f out/summary.txt ] && cp out/summary.txt "$work/latest-${TIER}.txt"
+          [ -f out/summary.err ] && cp out/summary.err "$work/latest-${TIER}.err"
           # data 分支每次重建，先把另一档的旧结果捡回来，避免互相覆盖
           for other in core watch; do
             [ "$other" = "$TIER" ] && continue
