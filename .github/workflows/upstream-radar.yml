@@ -86,3 +86,14 @@ jobs:
           name: radar-${{ steps.pick.outputs.tier }}-${{ github.run_number }}
           path: out/
           retention-days: 30
+
+      # 推飞书：没有新增版本的时段不发消息，避免打扰
+      - name: 推送到飞书
+        if: always()
+        env:
+          FEISHU_WEBHOOK: ${{ secrets.FEISHU_WEBHOOK }}
+          FEISHU_SECRET: ${{ secrets.FEISHU_SECRET }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          python3 scripts/feishu_push.py --radar out/radar.json --run-url "$RUN_URL"

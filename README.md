@@ -41,14 +41,33 @@ ai-hpc.org 的**上游情报采集器**。公开仓库，只放 workflow 和脚�
 .github/workflows/upstream-radar.yml   # 每日 core + 每周 watch + 手动触发
 config/upstreams.json                  # 41 个仓库，分组 / 档位 / 章节 / 关注理由
 scripts/upstream_radar.py              # 采集脚本，纯标准库
+scripts/feishu_push.py                 # 把结果推成飞书卡片，纯标准库
 ```
 
 ## 部署
 
 1. GitHub 新建**公开**仓库 `openaihpc/ai-hpc-bot`（公开仓库 Actions 不占私有额度）
 2. 把本目录推到 main
-3. 不用配任何 secret：`GITHUB_TOKEN` 由 Actions 提供，5000 次/小时够用
+3. 只读采集不需要任何 secret：`GITHUB_TOKEN` 由 Actions 提供，5000 次/小时够用
 4. Actions 页面手动触发一次 `upstream-radar`（档位选 `core`）验证
+
+## 接到飞书
+
+要每天在飞书里收到卡片，加两个仓库 secret（Settings → Secrets and variables → Actions）：
+
+| Secret | 必填 | 说明 |
+| :--- | :--- | :--- |
+| `FEISHU_WEBHOOK` | 是 | 群自定义机器人的 webhook 地址 |
+| `FEISHU_SECRET` | 否 | 机器人开了「签名校验」时填的密钥 |
+
+拿 webhook 的路径：飞书群 → 设置 → 群机器人 → 添加机器人 → 自定义机器人 → 复制 webhook 地址。
+
+推送规则（`scripts/feishu_push.py`）：
+
+- 只推「窗口内有新版本」或「提交命中 breaking / deprecat / removed 关键词」的仓库，**没动静就不发**，不打扰
+- 消息里带版本号、发布日期、官方说明摘录、发布说明链接，底部一个按钮跳回本次 Actions 运行
+- 一次最多列 12 个仓库，超出部分提示去看运行记录
+- 手动想强发一条（哪怕没新增）：`python3 scripts/feishu_push.py --radar out/radar.json --force`
 
 ## 日常使用
 
