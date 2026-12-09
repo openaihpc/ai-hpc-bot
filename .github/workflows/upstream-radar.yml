@@ -92,6 +92,14 @@ jobs:
           work="$(mktemp -d)"
           cp out/radar.json "$work/latest-${TIER}.json"
           [ -f out/radar.md ] && cp out/radar.md "$work/latest-${TIER}.md"
+          # data 分支每次重建，先把另一档的旧结果捡回来，避免互相覆盖
+          for other in core watch; do
+            [ "$other" = "$TIER" ] && continue
+            for ext in json md; do
+              curl -fsS "https://raw.githubusercontent.com/${{ github.repository }}/data/latest-${other}.${ext}" \
+                -o "$work/latest-${other}.${ext}" || rm -f "$work/latest-${other}.${ext}"
+            done
+          done
           cd "$work"
           git init -q -b data
           git config user.name "github-actions[bot]"
