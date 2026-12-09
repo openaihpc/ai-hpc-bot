@@ -105,6 +105,29 @@ def parse_breaking(body: str, limit: int = 6) -> list[str]:
     return picked[:limit]
 
 
+GENERIC_TOKENS = {
+    # 通用动词 / 名词：几乎每篇文章的代码块里都有，做搜索词只会制造噪声
+    "close", "open", "read", "write", "init", "run", "get", "set", "call", "wait",
+    "send", "recv", "alloc", "free", "sync", "copy", "load", "save", "start", "stop",
+    "reset", "update", "delete", "remove", "create", "destroy", "error", "warning",
+    "value", "data", "file", "path", "name", "type", "size", "count", "index",
+    "buffer", "stream", "event", "flag", "mode", "config", "param", "args", "default",
+}
+
+
+def _token_ok(tok: str) -> bool:
+    """挡掉两类别扭的搜索词：泛用词，以及 close() 这种裸函数名。"""
+    base = tok.rstrip("()").strip()
+    if not base:
+        return False
+    if base.lower() in GENERIC_TOKENS:
+        return False
+    # 裸函数名：小写 + 括号，没有命名空间前缀，grep 出来全是代码块噪声
+    if tok.endswith("()") and re.fullmatch(r"[a-z_]+", base):
+        return False
+    return True
+
+
 def _token_score(tok: str) -> int:
     """越靠前越可能是文章里真的写着的、会被这次变更打断的东西。"""
     if tok.startswith("--"):
@@ -125,6 +148,8 @@ def search_tokens(items: list[str], limit: int = 8) -> list[str]:
             if not tok or tok.isdigit() or tok.startswith("#"):
                 continue
             if len(tok) < 2 or " " in tok and len(tok) > 30:
+                continue
+            if not _token_ok(tok):
                 continue
             if tok not in seen:
                 seen.append(tok)
