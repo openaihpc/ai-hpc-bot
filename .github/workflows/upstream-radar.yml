@@ -31,7 +31,7 @@ on:
         required: false
 
 permissions:
-  contents: read
+  contents: write   # 需要把结果推到 data 分支，给站点服务器上的匹配脚本读
 
 jobs:
   radar:
@@ -78,6 +78,28 @@ jobs:
         if: always()
         run: |
           if [ -f out/radar.md ]; then cat out/radar.md >> "$GITHUB_STEP_SUMMARY"; fi
+
+      # 把结果发布到 data 分支（只保留最新一次，force push），
+      # 站点服务器上的 radar_match.py 直接读 raw 地址做站内命中检索
+      - name: 发布到 data 分支
+        if: always()
+        continue-on-error: true
+        env:
+          TIER: ${{ steps.pick.outputs.tier }}
+        run: |
+          set -euo pipefail
+          if [ ! -f out/radar.json ]; then echo "无产物，跳过发布"; exit 0; fi
+          work="$(mktemp -d)"
+          cp out/radar.json "$work/latest-${TIER}.json"
+          [ -f out/radar.md ] && cp out/radar.md "$work/latest-${TIER}.md"
+          cd "$work"
+          git init -q -b data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "data: ${TIER} $(date -u +%Y-%m-%dT%H:%MZ) run ${{ github.run_number }}"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" data
+          echo "已发布 latest-${TIER}.json 到 data 分支"
 
       - name: 上传产物
         if: always()
