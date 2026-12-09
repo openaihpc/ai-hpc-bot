@@ -16,7 +16,10 @@ import sys
 import urllib.error
 import urllib.request
 
-ENDPOINT = "https://models.github.ai/inference/chat/completions"
+ENDPOINTS = (
+    "https://models.github.ai/inference/chat/completions",
+    "https://models.inference.ai.azure.com/chat/completions",
+)
 MODEL = "openai/gpt-4o-mini"
 LAST_ERROR = ""
 MAX_REPOS = 6
@@ -81,27 +84,37 @@ def ask_model(material: str, token: str) -> str | None:
         "temperature": 0.2,
         "max_tokens": 400,
     }
-    req = urllib.request.Request(
-        ENDPOINT,
-        data=json.dumps(body).encode("utf-8"),
-        headers={
-            "Authorization": f"Bearer {token}",
-            "Content-Type": "application/json",
-            "Accept": "application/json",
-        },
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=60) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-        text = (data["choices"][0]["message"]["content"] or "").strip()
-        return text.replace("\n", " ").strip() or None
-    except urllib.error.HTTPError as exc:
-        body = exc.read().decode("utf-8", "replace")[:300]
-        LAST_ERROR = f"HTTP {exc.code}: {body}"
-        print(f"! 模型返回 {exc.code}: {body}", file=sys.stderr)
-    except Exception as exc:  # noqa: BLE001
-        LAST_ERROR = f"{type(exc).__name__}: {exc}"
-        print(f"! 模型调用失败: {exc}", file=sys.stderr)
+    errors = []
+    for endpoint in ENDPOINTS:
+        req = urllib.request.Request(
+            endpoint,
+            data=json.dumps(body).encode("utf-8"),
+            headers={
+                "Authorization": f"Bearer {token}",
+                "Content-Type": "application/json",
+                "Accept": "application/json",
+                "X-GitHub-Api-Version": "2022-11-28",
+            },
+        )
+        raw = b""
+        try:
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                raw = resp.read()
+                status = resp.status
+            data = json.loads(raw.decode("utf-8", "replace"))
+            text = (data["choices"][0]["message"]["content"] or "").strip()
+            if text:
+                return text.replace("\n", " ").strip()
+            errors.append(f"{endpoint} HTTP {status} 空内容: {raw[:200]!r}")
+        except urllib.error.HTTPError as exc:
+            detail = exc.read().decode("utf-8", "replace")[:300]
+            errors.append(f"{endpoint} HTTP {exc.code}: {detail}")
+            print(f"! {endpoint} 返回 {exc.code}: {detail}", file=sys.stderr)
+        except Exception as exc:  # noqa: BLE001
+            snippet = raw.decode("utf-8", "replace")[:200] if raw else ""
+            errors.append(f"{endpoint} {type(exc).__name__}: {exc} | body={snippet}")
+            print(f"! {endpoint} 失败: {exc} | body={snippet}", file=sys.stderr)
+    LAST_ERROR = " ; ".join(errors)
     return None
 
 
