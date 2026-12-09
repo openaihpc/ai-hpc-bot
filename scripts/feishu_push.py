@@ -18,12 +18,13 @@ import hashlib
 import hmac
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
 import urllib.request
 
-MAX_LINES = 12
+MAX_LINES = 6
 
 
 def sign(secret: str, timestamp: int) -> str:
@@ -41,6 +42,26 @@ def interesting(repo: dict) -> bool:
     return False
 
 
+def label_of(item: str) -> str:
+    """给英文条目贴一个中文类目，扫卡片时不用读全句也能判断影响面。
+
+    判定顺序按「影响面是否更紧急」排：废弃倒计时 > 模型下线 > 参数/后端 > 运行时。
+    运行时用词边界匹配，避免条目里顺带提到 cuda 就被误标。
+    """
+    low = item.lower()
+    if "security" in low or "cve-" in low:
+        return "安全"
+    if "deprecat" in low:
+        return "废弃倒计时"
+    if "removed models" in low or "models and kernels" in low:
+        return "模型下线"
+    if "backend" in low or "flag" in low or "mode" in low:
+        return "参数/后端"
+    if re.search(r"\b(cuda|rocm|docker|python ?3\.\d+)\b", low):
+        return "运行时"
+    return "变更"
+
+
 def head_line(repo: dict) -> str:
     parts = [f"**{repo['repo']}**"]
     if repo.get("stars") is not None:
@@ -53,31 +74,50 @@ def head_line(repo: dict) -> str:
 
 
 def body_lines(repo: dict) -> list[str]:
+    """一个仓库在卡片里的正文：先给「这一版有什么破坏性变更」，再给动作建议。
+
+    排序原则：能让你动手的信息在前，背景介绍在后。
+    """
     lines: list[str] = []
-    for rel in repo.get("new_releases", [])[:3]:
-        flag = ""
-        if rel.get("flags"):
-            flag = " ⚠️ " + "/".join(rel["flags"])
+    releases = repo.get("new_releases", [])[:3]
+
+    for rel in releases:
         tag = rel.get("tag") or "(无 tag)"
         when = rel.get("published_at", "")[:10]
-        summary = (rel.get("summary") or "").replace("\n", " ").strip()
-        if len(summary) > 110:
-            summary = summary[:110].rstrip() + "…"
-        line = f"　`{tag}` {when}{flag}"
-        if summary:
-            line += f" — {summary}"
+        lines.append(f"　`{tag}` {when}")
         if rel.get("url"):
-            line += f" [发布说明]({rel['url']})"
-        lines.append(line)
-    if not repo.get("new_releases"):
+            lines.append(f"　[发布说明原文]({rel['url']})")
+
+        breaking = rel.get("breaking") or []
+        if breaking:
+            lines.append("**⚠️ 破坏性变更**（原文 Breaking Changes 节选）")
+            for item in breaking[:4]:
+                text = item if len(item) <= 150 else item[:150].rstrip() + "…"
+                lines.append(f"　· 【{label_of(item)}】{text}")
+            toks = rel.get("tokens") or []
+            if toks:
+                lines.append("**→ 拿这些词搜自己的文章**：" + "、".join(f"`{t}`" for t in toks))
+            lines.append("**→ 动作**：命中的旧文要复核；被删的参数名、入口点升级后直接报错")
+        else:
+            lines.append("**→ 动作**：无（这一版没写破坏性变更，旧文不用动，可以当选题参考）")
+            summary = (rel.get("summary") or "").replace("\n", " ").strip()
+            if summary:
+                if len(summary) > 100:
+                    summary = summary[:100].rstrip() + "…"
+                lines.append(f"　摘要：{summary}")
+
+    if not releases:
         commits = repo.get("commits", {})
         if commits.get("samples"):
             total = commits.get("count") or len(commits["samples"])
             more = "50+" if commits.get("truncated") else str(total)
             lines.append(f"　无新版，窗口内 {more} 次提交")
-            for c in commits["samples"][:2]:
+            for c in commits["samples"][:3]:
                 flag = " ⚠️" if c.get("flags") else ""
-                lines.append(f"　{c.get('date', '')} `{c.get('sha', '')}`{flag} {c.get('message', '')[:90]}")
+                lines.append(
+                    f"　{c.get('date', '')} `{c.get('sha', '')}`{flag} {c.get('message', '')[:90]}"
+                )
+            lines.append("**→ 动作**：无新版；若某条提交改了你写过的行为，再决定要不要动")
     return lines
 
 
@@ -86,12 +126,18 @@ def build_card(data: dict, run_url: str | None) -> dict:
     tier = data.get("tier", "all")
     window = data.get("window_days", 7)
     total_rel = sum(len(r.get("new_releases", [])) for r in picked)
+    risky = [
+        r for r in picked
+        if any(rel.get("breaking") for rel in r.get("new_releases", []))
+    ]
 
     title = f"上游雷达 · {tier} · {data.get('generated_at', '')}"
     summary = (
         f"窗口 {window} 天 · 覆盖 {len(data.get('repos', []))} 个仓库 · "
-        f"{len(picked)} 个仓库有动静 · 共 {total_rel} 个新版本"
+        f"{len(picked)} 个有动静 · 共 {total_rel} 个新版本"
     )
+    if risky:
+        summary += f" · **{len(risky)} 个带破坏性变更**"
 
     elements: list[dict] = [
         {"tag": "div", "text": {"tag": "lark_md", "content": summary}}
@@ -102,6 +148,8 @@ def build_card(data: dict, run_url: str | None) -> dict:
             {"tag": "div", "text": {"tag": "lark_md", "content": "本期没有新增版本，也没有命中 breaking 关键词的提交。"}}
         )
     else:
+        # 带破坏性变更的排前面，一天只有几分钟看卡片，先看要动手的
+        picked.sort(key=lambda r: 0 if any(rel.get("breaking") for rel in r.get("new_releases", [])) else 1)
         for repo in picked[:MAX_LINES]:
             content = head_line(repo) + "\n" + "\n".join(body_lines(repo))
             elements.append({"tag": "div", "text": {"tag": "lark_md", "content": content}})
@@ -117,6 +165,19 @@ def build_card(data: dict, run_url: str | None) -> dict:
                 }
             )
 
+    elements.append(
+        {
+            "tag": "note",
+            "elements": [
+                {
+                    "tag": "plain_text",
+                    "content": "只做事实采集：⚠️ 来自发布说明的 Breaking Changes 小节与关键词命中，"
+                               "是否要改文章由你判断。",
+                }
+            ],
+        }
+    )
+
     if run_url:
         elements.append(
             {"tag": "action", "actions": [
@@ -131,9 +192,7 @@ def build_card(data: dict, run_url: str | None) -> dict:
             "config": {"wide_screen_mode": True},
             "header": {
                 "title": {"tag": "plain_text", "content": title},
-                "template": "red" if any(r.get("new_releases") and
-                                         any(rel.get("flags") for rel in r["new_releases"])
-                                         for r in data.get("repos", [])) else "blue",
+                "template": "red" if risky else "blue",
             },
             "elements": elements,
         },

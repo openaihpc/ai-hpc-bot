@@ -75,6 +75,63 @@ def flags_of(body: str) -> list[str]:
     return [w for w in FLAG_WORDS if w in low]
 
 
+BREAK_HEAD = re.compile(r"^#{2,4}\s*.*(breaking|deprecat)", re.I)
+BULLET = re.compile(r"^\s*[-*]\s+(.+)$")
+TICK = re.compile(r"`([^`\n]{2,60})`")
+ISSUE_REF = re.compile(r"\((#[\d,\s#]+)\)\s*$")
+
+
+def parse_breaking(body: str, limit: int = 6) -> list[str]:
+    """只从 release 说明里「Breaking Changes / Deprecations」那一个小节抽条目。
+
+    要点：不要拿 Highlights 开头当摘要——那里讲的是新特性，正好是「不用你改」的部分。
+    """
+    lines = (body or "").splitlines()
+    picked: list[str] = []
+    active = False
+    for line in lines:
+        if line.lstrip().startswith("#"):
+            active = bool(BREAK_HEAD.match(line))
+            continue
+        if not active:
+            continue
+        m = BULLET.match(line)
+        if not m:
+            continue
+        text = re.sub(r"\*\*", "", m.group(1)).strip()
+        text = ISSUE_REF.sub("", text).strip()
+        if text and text not in picked:
+            picked.append(text)
+    return picked[:limit]
+
+
+def _token_score(tok: str) -> int:
+    """越靠前越可能是文章里真的写着的、会被这次变更打断的东西。"""
+    if tok.startswith("--"):
+        return 0                     # 命令行参数，最值得搜
+    if tok.startswith("VLLM_") or re.search(r"[A-Z]{3,}_[A-Z_]+", tok):
+        return 1                     # 环境变量
+    if "-" in tok and tok.islower():
+        return 2                     # 后端 / 模块名，如 lm-format-enforcer
+    return 3                         # 类名、模型名，参考价值其次
+
+
+def search_tokens(items: list[str], limit: int = 8) -> list[str]:
+    """从破坏性条目里挖出反引号包住的标识符，用户拿去 grep 自己的文章最直接。"""
+    seen: list[str] = []
+    for item in items:
+        for tok in TICK.findall(item):
+            tok = tok.strip()
+            if not tok or tok.isdigit() or tok.startswith("#"):
+                continue
+            if len(tok) < 2 or " " in tok and len(tok) > 30:
+                continue
+            if tok not in seen:
+                seen.append(tok)
+    # 稳定排序：同一档内保持原文出现顺序
+    return sorted(seen, key=_token_score)[:limit]
+
+
 NOISE_PREFIX = (
     "merge ", "merge pull request", "chore", "build(deps)", "bump ", "ci:",
     "docs:", "test:", "style:", "revert \"merge", "update submodule",
@@ -132,6 +189,7 @@ def collect(repo: str, group: str, since: datetime, token: str | None,
             ts = parse_ts(rel.get("published_at") or rel.get("created_at"))
             if ts and ts >= since:
                 body = rel.get("body") or ""
+                breaking = parse_breaking(body)
                 recent.append({
                     "tag": rel.get("tag_name"),
                     "name": (rel.get("name") or "").strip(),
@@ -140,6 +198,8 @@ def collect(repo: str, group: str, since: datetime, token: str | None,
                     "prerelease": bool(rel.get("prerelease")),
                     "flags": flags_of(body),
                     "summary": clean(body, 900),
+                    "breaking": breaking,
+                    "tokens": search_tokens(breaking),
                 })
         entry["new_releases"] = recent
         entry["status"] = "releases" if recent else "no-release"
