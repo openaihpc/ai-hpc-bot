@@ -389,6 +389,38 @@
       "chapters": "12-industry",
       "mentions": 2,
       "note": "用 PostgreSQL 做检索的常见方案（2 次 / 2 篇），索引算子类名与距离函数需与版本对齐"
+    },
+    {
+      "repo": "langchain-ai/langchain",
+      "group": "检索与智能体（openaichat.cn）",
+      "tier": "watch",
+      "chapters": "04-rag",
+      "mentions": 0,
+      "note": "站内暂未出现（0 次），按规划将成为 RAG 与 Agent 章节的主线框架；接口变更频繁，先纳入观察"
+    },
+    {
+      "repo": "run-llama/llama_index",
+      "group": "检索与智能体（openaichat.cn）",
+      "tier": "watch",
+      "chapters": "04-rag",
+      "mentions": 0,
+      "note": "站内暂未出现（0 次），检索/索引抽象层常用选择，预留观察"
+    },
+    {
+      "repo": "langgenius/dify",
+      "group": "检索与智能体（openaichat.cn）",
+      "tier": "watch",
+      "chapters": "05-agent",
+      "mentions": 0,
+      "note": "站内暂未出现（0 次），可视化编排与知识库落地常被拿来对比，预留观察"
+    },
+    {
+      "repo": "infiniflow/ragflow",
+      "group": "检索与智能体（openaichat.cn）",
+      "tier": "watch",
+      "chapters": "04-rag",
+      "mentions": 0,
+      "note": "站内暂未出现（0 次），文档解析 + 检索一体化方案，预留观察"
     }
   ]
 }
