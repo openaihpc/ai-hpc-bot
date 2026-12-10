@@ -89,6 +89,8 @@ def ask_model(material: str) -> str | None:
     base = os.environ.get("SUMMARY_API_BASE", "").strip().rstrip("/")
     key = os.environ.get("SUMMARY_API_KEY", "").strip()
     model = os.environ.get("SUMMARY_MODEL", "").strip()
+    if base and key and not model and "deepseek" in base.lower():
+        model = "deepseek-chat"      # DeepSeek 只填 base + key 也能跑
     if not (base and key and model):
         return None
     body = {
