@@ -87,6 +87,10 @@ jobs:
         continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # 自备 OpenAI 兼容模型（当前 DeepSeek）；没配或调用失败就退回规则摘要
+          SUMMARY_API_BASE: ${{ secrets.SUMMARY_API_BASE }}
+          SUMMARY_API_KEY: ${{ secrets.SUMMARY_API_KEY }}
+          SUMMARY_MODEL: ${{ secrets.SUMMARY_MODEL }}
         run: |
           python3 scripts/zh_summary.py --radar out/radar.json --out out/summary.txt
 
