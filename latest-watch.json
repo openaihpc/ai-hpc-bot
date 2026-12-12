@@ -1,0 +1,36 @@
+{
+  "generated_at": "2026-12-09 16:41 +0000",
+  "since": "2026-12-08",
+  "window_days": 1,
+  "tier": "watch",
+  "stats": {
+    "releases": 0,
+    "release_repos": 0,
+    "errors": 0
+  },
+  "repos": [
+    {
+      "repo": "ThinkParQ/beegfs",
+      "group": "存储",
+      "tier": "core",
+      "status": "no-release",
+      "error": null,
+      "stars": 244,
+      "new_releases": [],
+      "commits": {
+        "count": 0,
+        "samples": [],
+        "truncated": false
+      },
+      "chapters": "05-storage",
+      "mentions": 235,
+      "note": "第 05 章并列主线（228 次）。注意组织是 ThinkParQ，不是 beegfs/beegfs",
+      "description": "Public repository for the BeeGFS Parallel File System",
+      "latest_release": {
+        "tag": "8.4.2",
+        "published_at": "2026-12-03",
+        "url": "https://github.com/ThinkParQ/beegfs/releases/tag/8.4.2"
+      }
+    }
+  ]
+}

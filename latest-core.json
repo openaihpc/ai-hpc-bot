@@ -1,0 +1,748 @@
+{
+  "generated_at": "2026-12-12 07:55 +0000",
+  "since": "2026-12-05",
+  "window_days": 7,
+  "tier": "core",
+  "stats": {
+    "releases": 8,
+    "release_repos": 5,
+    "errors": 0
+  },
+  "repos": [
+    {
+      "repo": "SchedMD/slurm",
+      "group": "调度与云原生",
+      "tier": "core",
+      "status": "commits",
+      "error": null,
+      "stars": 4578,
+      "new_releases": [],
+      "commits": {
+        "count": 50,
+        "samples": [
+          {
+            "sha": "3dafc0a6",
+            "date": "2026-12-02",
+            "message": "certmgr/script - Access the node token under the node lock",
+            "url": "https://github.com/SchedMD/slurm/commit/3dafc0a60a40df266801eaa3e3db2506223ad847"
+          },
+          {
+            "sha": "bdfa2a12",
+            "date": "2026-12-02",
+            "message": "slurmctld - Record a TLS certificate renewal under the node lock",
+            "url": "https://github.com/SchedMD/slurm/commit/bdfa2a1227f4633c507647fa346f2743c23dfc64"
+          },
+          {
+            "sha": "1b6a19a8",
+            "date": "2026-11-30",
+            "message": "common - Check stepped ranges against the bitmap size in bit_unfmt()",
+            "url": "https://github.com/SchedMD/slurm/commit/1b6a19a85b2ad3b3d0cc368d01d12b34640acdd9"
+          },
+          {
+            "sha": "8e1bc245",
+            "date": "2026-11-30",
+            "message": "common - Bound stepped ranges in bitfmt2int()",
+            "url": "https://github.com/SchedMD/slurm/commit/8e1bc2456d8fcdee61b149ef7e613edf6cef0329"
+          }
+        ],
+        "truncated": true
+      },
+      "chapters": "07-cloud",
+      "mentions": 1000,
+      "note": "全站提及最多（1000 次 / 148 篇）。GRES、cgroup 插件、异构调度的行为变化直接影响第 07 章",
+      "description": "Slurm: A Highly Scalable Workload Manager",
+      "latest_release": {
+        "tag": "slurm-26-11-0-1",
+        "published_at": "2026-11-24",
+        "url": "https://github.com/SchedMD/slurm/releases/tag/slurm-26-11-0-1"
+      }
+    },
+    {
+      "repo": "kubernetes/kubernetes",
+      "group": "调度与云原生",
+      "tier": "core",
+      "status": "releases",
+      "error": null,
+      "stars": 128867,
+      "new_releases": [
+        {
+          "tag": "v1.38.0-rc.1",
+          "name": "v1.38.0-rc.1",
+          "published_at": "2026-12-10",
+          "url": "https://github.com/kubernetes/kubernetes/releases/tag/v1.38.0-rc.1",
+          "prerelease": true,
+          "flags": [],
+          "summary": "See kubernetes-announce@. Additional binary downloads are linked in the CHANGELOG. See the CHANGELOG for more details.",
+          "breaking": [],
+          "tokens": []
+        },
+        {
+          "tag": "v1.37.4",
+          "name": "v1.37.4",
+          "published_at": "2026-12-09",
+          "url": "https://github.com/kubernetes/kubernetes/releases/tag/v1.37.4",
+          "prerelease": false,
+          "flags": [],
+          "summary": "See kubernetes-announce@. Additional binary downloads are linked in the CHANGELOG. See the CHANGELOG for more details.",
+          "breaking": [],
+          "tokens": []
+        },
+        {
+          "tag": "v1.36.8",
+          "name": "v1.36.8",
+          "published_at": "2026-12-09",
+          "url": "https://github.com/kubernetes/kubernetes/releases/tag/v1.36.8",
+          "prerelease": false,
+          "flags": [],
+          "summary": "See kubernetes-announce@. Additional binary downloads are linked in the CHANGELOG. See the CHANGELOG for more details.",
+          "breaking": [],
+          "tokens": []
+        },
+        {
+          "tag": "v1.35.12",
+          "name": "v1.35.12",
+          "published_at": "2026-12-09",
+          "url": "https://github.com/kubernetes/kubernetes/releases/tag/v1.35.12",
+          "prerelease": false,
+          "flags": [],
+          "summary": "See kubernetes-announce@. Additional binary downloads are linked in the CHANGELOG. See the CHANGELOG for more details.",
+          "breaking": [],
+          "tokens": []
+        }
+      ],
+      "commits": {
+        "count": 0,
+        "samples": []
+      },
+      "chapters": "07-cloud",
+      "mentions": 350,
+      "note": "Device Plugin、拓扑管理、调度器框架的版本差异",
+      "description": "Production-Grade Container Scheduling and Management"
+    },
+    {
+      "repo": "containerd/containerd",
+      "group": "调度与云原生",
+      "tier": "core",
+      "status": "commits",
+      "error": null,
+      "stars": 21585,
+      "new_releases": [],
+      "commits": {
+        "count": 12,
+        "samples": [
+          {
+            "sha": "bc85b189",
+            "date": "2026-12-05",
+            "message": "httpdbg: close request body on dump error",
+            "url": "https://github.com/containerd/containerd/commit/bc85b189a103b905a766dbd29686318af3684355"
+          },
+          {
+            "sha": "9d7ccc71",
+            "date": "2026-12-11",
+            "message": "keeping up with the latest k8s release candidate 38.rc1",
+            "url": "https://github.com/containerd/containerd/commit/9d7ccc711a4df290184c2f0275813f02bda9fb9d"
+          },
+          {
+            "sha": "357cdc8f",
+            "date": "2026-12-08",
+            "message": "Update to go1.27.5",
+            "url": "https://github.com/containerd/containerd/commit/357cdc8f502c66be8ebd75afed148440b27861aa"
+          },
+          {
+            "sha": "4d2be922",
+            "date": "2026-12-07",
+            "message": "ensure only linux works",
+            "url": "https://github.com/containerd/containerd/commit/4d2be922658381d4d62cec634e82ce78b799b4de"
+          }
+        ],
+        "truncated": false
+      },
+      "chapters": "07-cloud",
+      "mentions": 329,
+      "note": "GPU 容器运行时的底层；与 nvidia-container-toolkit 的配合方式会变",
+      "description": "An open and reliable container runtime",
+      "latest_release": {
+        "tag": "v2.4.3",
+        "published_at": "2026-12-03",
+        "url": "https://github.com/containerd/containerd/releases/tag/v2.4.3"
+      }
+    },
+    {
+      "repo": "NVIDIA/nccl",
+      "group": "网络与通信",
+      "tier": "core",
+      "status": "no-release",
+      "error": null,
+      "stars": 5294,
+      "new_releases": [],
+      "commits": {
+        "count": 0,
+        "samples": [],
+        "truncated": false
+      },
+      "chapters": "03-cluster",
+      "mentions": 673,
+      "note": "集合通信算法与拓扑感知的版本差异，第 03 / 12 章多处引用其行为",
+      "description": "Optimized primitives for collective multi-GPU communication",
+      "latest_release": {
+        "tag": "v2.32.7-1",
+        "published_at": "2026-11-24",
+        "url": "https://github.com/NVIDIA/nccl/releases/tag/v2.32.7-1"
+      }
+    },
+    {
+      "repo": "linux-rdma/rdma-core",
+      "group": "网络与通信",
+      "tier": "core",
+      "status": "commits",
+      "error": null,
+      "stars": 2450,
+      "new_releases": [],
+      "commits": {
+        "count": 35,
+        "samples": [
+          {
+            "sha": "a05ad7f7",
+            "date": "2026-07-21",
+            "message": "mlx5: Advertise adversarial mode support to kernel via GET_CONTEXT flag",
+            "url": "https://github.com/linux-rdma/rdma-core/commit/a05ad7f7feaaebc5681dba8493abc35fb8666456"
+          },
+          {
+            "sha": "affd3fd5",
+            "date": "2026-08-02",
+            "message": "mlx5: Store device-reported WQ limits as uint32_t",
+            "url": "https://github.com/linux-rdma/rdma-core/commit/affd3fd5022472e90f0984e5a933edd7b7657ef2"
+          },
+          {
+            "sha": "a0ee5eb7",
+            "date": "2026-06-01",
+            "message": "mlx5: Bound num_sys_page_map against uar[] in context setup",
+            "url": "https://github.com/linux-rdma/rdma-core/commit/a0ee5eb724e6be7dfbd391695a44b30c6e418f20"
+          },
+          {
+            "sha": "8c29625c",
+            "date": "2026-06-02",
+            "message": "mlx5: Bound device-relayed bfreg_index before indexing bfs[]",
+            "url": "https://github.com/linux-rdma/rdma-core/commit/8c29625c5fb56f68c01e9acd4d8b8d747ebbf031"
+          }
+        ],
+        "truncated": false
+      },
+      "chapters": "03-cluster",
+      "mentions": 985,
+      "note": "用户态 verbs 与 opensm 上游；RDMA/RoCE 排障文章的版本基线",
+      "description": "RDMA core userspace libraries and daemons",
+      "latest_release": {
+        "tag": "v66.0",
+        "published_at": "2026-11-09",
+        "url": "https://github.com/linux-rdma/rdma-core/releases/tag/v66.0"
+      }
+    },
+    {
+      "repo": "linux-rdma/perftest",
+      "group": "网络与通信",
+      "tier": "core",
+      "status": "releases",
+      "error": null,
+      "stars": 1055,
+      "new_releases": [
+        {
+          "tag": "26.10.10",
+          "name": "perftest-26.10.10",
+          "published_at": "2026-12-06",
+          "url": "https://github.com/linux-rdma/perftest/releases/tag/26.10.10",
+          "prerelease": false,
+          "flags": [],
+          "summary": "perftest: Fix handshake deadlock by adding timeouts Perftest: Add reason print to bl blka and select err Perftest: Handle timeout CM DREQ event Perftest: Support send with immediate over SRD Perftest: Verify the immediate data value Perftest: Set the scatter entry per work request in a post list Perftest: Do not advance the remote address for send with immediate Perftest: Add duplex (-b) to parameter negotiation perftest: do not initialize ROCm GPU buffer content perftest: fix file leak in set_valid_dek error path perftest: fix fd leak in ctx_xrcd_create error path perftest: close context on mlx5dv_crypto_login failure perftest: fix inconsistent my_addr free condition in dealloc_ctx perftest: fix inconsistent tcompleted free condition in dealloc_ctx perftest: fix tcompleted/tposted free conditions in destroy_ctx perftest: free ctrl_buf on ibv_reg_mr failure in ctx_alloc_credit Perftest: ",
+          "breaking": [],
+          "tokens": []
+        }
+      ],
+      "commits": {
+        "count": 0,
+        "samples": []
+      },
+      "chapters": "03-cluster",
+      "mentions": 23,
+      "note": "ib_write_bw 等压测工具，口径变化会改变带宽数字的可比性",
+      "description": "Infiniband Verbs Performance Tests"
+    },
+    {
+      "repo": "open-mpi/ompi",
+      "group": "网络与通信",
+      "tier": "core",
+      "status": "commits",
+      "error": null,
+      "stars": 2680,
+      "new_releases": [],
+      "commits": {
+        "count": 15,
+        "samples": [
+          {
+            "sha": "dcd7e1bd",
+            "date": "2026-12-09",
+            "message": "MPI4PY: pacify some check about writability",
+            "url": "https://github.com/open-mpi/ompi/commit/dcd7e1bd5317988bcbe8bbbc87b0c5d688d7024d"
+          },
+          {
+            "sha": "e3f75608",
+            "date": "2026-12-08",
+            "message": "PMIX/PRRTE: advance shas",
+            "url": "https://github.com/open-mpi/ompi/commit/e3f756083b8ad9cf07426cd1c7efd278c03d0dde"
+          },
+          {
+            "sha": "8ddba212",
+            "date": "2026-12-07",
+            "message": "osc/rdma: allocate the module with 64-byte alignment",
+            "url": "https://github.com/open-mpi/ompi/commit/8ddba212deadef5670fa8feb61178a8d21185668"
+          },
+          {
+            "sha": "fbda5977",
+            "date": "2026-12-08",
+            "message": "btl/tcp: fix libevent callback signature",
+            "url": "https://github.com/open-mpi/ompi/commit/fbda5977ea97fb98384270e7b48b9e75ebfbff07"
+          }
+        ],
+        "truncated": false
+      },
+      "chapters": "03-cluster",
+      "mentions": 650,
+      "note": "提及量排第 6，HPL/科学计算侧的主力 MPI；UCX 选路与 PMIx 行为常变",
+      "description": "Open MPI main development repository"
+    },
+    {
+      "repo": "vllm-project/vllm",
+      "group": "推理引擎",
+      "tier": "core",
+      "status": "releases",
+      "error": null,
+      "stars": 98681,
+      "new_releases": [
+        {
+          "tag": "v0.35.0",
+          "name": "v0.35.0",
+          "published_at": "2026-12-08",
+          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+          "prerelease": false,
+          "flags": [
+            "breaking change",
+            "deprecat",
+            "removed"
+          ],
+          "summary": "v0.35.0 Highlights This release features 1709 commits from 571 contributors (193 new)! * **New models**: Kimi K3.1 Pro is now fully servable across NVIDIA Blackwell and AMD MI355X with specialized decode, DCP, P/D disaggregation, and GQA DSpark drafts ( 66037, 66532, 65685, 66027, 68701); Tencent HY4 and HY4 Flash with multimodal support, DFly speculative decoding, and ROCm MI355X enablement ( 68296, 68875, 68839, 70300); Thinking Machines Inkling 2 Small (594B-A17B, 1M context, DSpark) and Inkling 2 Mini across Blackwell, Hopper, Ada, Ampere, and Rubin ( 67325, 67880, 69028, 69165, 70185); NVIDIA Nemotron Shortcut (text, MTP, vision-language) ( 68198) and Nemotron Labs Diffusion 3B/8B ( 58387); Liquid AI LFM3-Omni ( 65829); MiniCPM5-15B-A2.5B ( 69127); IBM Granite Docling ( 66581); ShieldGemma 2 for /classify ( 68447); Base Labs mammoth-1 and elephant-1 ( 63114); OmniASR ( 69683) and Yo",
+          "breaking": [
+            "Python 3.14 in Docker images: all official images now use Python 3.14 instead of 3.12 (#68457); rebuild or update any custom Python 3.12 extensions/site-packages mounted into release containers. ROCm `rocm101` wheels target Python 3.14 only, and ROCm 10.1 removes `rocm-smi_lib` (#62536).",
+            "Removed models and kernels: Mamba1 models (`MambaForCausalLM`, `FalconMambaForCausalLM`, `JambaForCausalLM`), `MambaMixer`, the `MAMBA1` attention backend, `selective_scan_fwd`, and the Jamba tool parser are removed (#68177); DBRX (#70133), TeleChat2 and TeleChat3 (#67035), TeleFLM (#69929), OpenPangu-VL (#67632), and `JinaEmbeddingsV5Model` / `--hf-overrides '{\"jina_task\": ...}'` (#70800) are removed.",
+            "Removed backends, flags, and modes: the `lm-format-enforcer` structured-outputs backend is removed (#69564); `--mamba-cache-mode` (#63830), `--log-config-file` and `indexer_tp_shard_min_rows` (#67679), and `--disable-cascade-attn` (#68789) are removed; Fast Start IPC `copy` mode is removed (#68388); `TORCH_SDPA` is rejected for decoder attention (#64965); and `phi4_mini_json` tool parser is removed from the Rust frontend (#69598).",
+            "Deprecations: legacy `grpc_server`, `api_server`, and `run_batch` entrypoints (removal in v0.37.0; migrate to `vllm serve` / `vllm run_batch`, #66688); the `torchao` quantization backend (removal in v0.37.0, #69066); `CompilationConfig.cudagraph_copy_inputs` (no-op, #69675); and `VLLM_OBJECT_STORAGE_SHM_BUFFER_NAME` (#68900).",
+            "Behavior & validation changes:",
+            "Embedding and `lm_head` LoRA wrapping is now opt-in via `--lora-enable-vocab-modules` (#69354)."
+          ],
+          "tokens": [
+            "--mamba-cache-mode",
+            "--log-config-file",
+            "--disable-cascade-attn",
+            "--lora-enable-vocab-modules",
+            "TORCH_SDPA",
+            "VLLM_OBJECT_STORAGE_SHM_BUFFER_NAME",
+            "rocm-smi_lib",
+            "lm-format-enforcer"
+          ]
+        }
+      ],
+      "commits": {
+        "count": 0,
+        "samples": []
+      },
+      "chapters": "13-inference",
+      "mentions": 496,
+      "note": "第 13 章主线。Day-0 支持、KV 管理、调度策略的风向标",
+      "description": "A high-throughput and memory-efficient inference and serving engine for LLMs"
+    },
+    {
+      "repo": "NVIDIA/TensorRT-LLM",
+      "group": "推理引擎",
+      "tier": "core",
+      "status": "releases",
+      "error": null,
+      "stars": 15252,
+      "new_releases": [
+        {
+          "tag": "v1.4.0rc6",
+          "name": "v1.4.0rc6",
+          "published_at": "2026-12-09",
+          "url": "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.4.0rc6",
+          "prerelease": true,
+          "flags": [
+            "breaking:",
+            "deprecat",
+            "no longer",
+            "revert"
+          ],
+          "summary": "Highlights - Known Issues - Serving with the default KV cache manager V2 may crash and stop serving all requests when a request outgrows the KV cache capacity with chunked prefill enabled. - Large-vocabulary models such as GPT-OSS-120B may run out of memory at startup when served on a single 80 GB GPU with default settings. All deployments also keep less memory for the KV cache. - Kimi K3 may lose accuracy when served with suffix-automaton speculative decoding. - MTP speculative decoding on 80 GB GPUs may fail the first request when attention DP, pipeline or context parallelism, or a padded vocabulary is used. - The MOONCAKE KV cache transfer backend is unsupported in the NGC release container, which does not include Mooncake's transfer engine. - Disaggregated serving with etcd service discovery may permanently stop routing to a live worker when its heartbeat is delayed beyond the inacti",
+          "breaking": [],
+          "tokens": []
+        }
+      ],
+      "commits": {
+        "count": 0,
+        "samples": []
+      },
+      "chapters": "13-inference",
+      "mentions": 90,
+      "note": "NVIDIA 官方推理栈的量化与 kernel 路线",
+      "description": "TensorRT LLM provides users with an easy-to-use Python API to define Large Language Models (LLMs) and supports state-of-the-art optimizations to perform inference efficiently on NVIDIA GPUs. TensorRT LLM also contains components to create Python and C++ runtimes that orchestrate the inference execution in a performant way."
+    },
+    {
+      "repo": "pytorch/pytorch",
+      "group": "训练与框架",
+      "tier": "core",
+      "status": "commits",
+      "error": null,
+      "stars": 105929,
+      "new_releases": [],
+      "commits": {
+        "count": 50,
+        "samples": [
+          {
+            "sha": "6a267176",
+            "date": "2026-12-12",
+            "message": "Validate xs leaf shapes in associative_scan ( 208723)",
+            "url": "https://github.com/pytorch/pytorch/commit/6a267176baa5a8f4dbaf2062018387c0e6b5aa5f"
+          },
+          {
+            "sha": "2722eeea",
+            "date": "2026-12-12",
+            "message": "add PYTORCH_VERSION_SUFFIX to append local build version suffix ( 165803)",
+            "url": "https://github.com/pytorch/pytorch/commit/2722eeeaa3488c76d14a8de2ff85662b44b728c6"
+          },
+          {
+            "sha": "19394371",
+            "date": "2026-12-12",
+            "message": "[muon] Add multi-tensor (foreach) Muon ( 206816)",
+            "url": "https://github.com/pytorch/pytorch/commit/19394371eea21c2fa0ca0dfae91f72fc628e9ac4"
+          },
+          {
+            "sha": "bbde0a47",
+            "date": "2026-12-12",
+            "message": "[audio hash update] update the pinned audio hash ( 209295)",
+            "url": "https://github.com/pytorch/pytorch/commit/bbde0a478add66a378eaf504ba43dcb42ff07524"
+          }
+        ],
+        "truncated": true
+      },
+      "chapters": "09-framework",
+      "mentions": 443,
+      "note": "分布式原语（FSDP/DDP）、编译后端、显存分配器的行为变化",
+      "description": "Tensors and Dynamic neural networks in Python with strong GPU acceleration",
+      "latest_release": {
+        "tag": "v2.15.0",
+        "published_at": "2026-10-28",
+        "url": "https://github.com/pytorch/pytorch/releases/tag/v2.15.0"
+      }
+    },
+    {
+      "repo": "NVIDIA/Megatron-LM",
+      "group": "训练与框架",
+      "tier": "core",
+      "status": "commits",
+      "error": null,
+      "stars": 18689,
+      "new_releases": [],
+      "commits": {
+        "count": 50,
+        "samples": [
+          {
+            "sha": "14e48ee1",
+            "date": "2026-12-11",
+            "message": "[feat] HybridStack grouped syntax and EP-overlap (2/4 of 4798) ( 4942)",
+            "url": "https://github.com/NVIDIA/Megatron-LM/commit/14e48ee1af84db321381b8e6a71390758f787e17"
+          },
+          {
+            "sha": "d8bdcec0",
+            "date": "2026-12-11",
+            "message": "Build cross-attention Q/KV projections on the explicit TP group ( 9045)",
+            "url": "https://github.com/NVIDIA/Megatron-LM/commit/d8bdcec07b8a91f1adc7b24d5d88072d6aa72539"
+          },
+          {
+            "sha": "1873dbe8",
+            "date": "2026-12-11",
+            "message": "Scatter the MoE padding mask over the model's TP group ( 9044)",
+            "url": "https://github.com/NVIDIA/Megatron-LM/commit/1873dbe80a142a43208cf89ac5e15e8ecf17537e"
+          },
+          {
+            "sha": "577acf70",
+            "date": "2026-12-11",
+            "message": "Distribute checkpointed activations over the module's TP group ( 9043)",
+            "url": "https://github.com/NVIDIA/Megatron-LM/commit/577acf70b1838d268ff0340f7c787cee7f8eeed3"
+          }
+        ],
+        "truncated": true
+      },
+      "chapters": "12-training",
+      "mentions": 237,
+      "note": "并行策略与 MoE 实现的参考系，第 12 章的对照基准",
+      "description": "Framework for distributed pre-training and post-training of generative AI models.",
+      "latest_release": {
+        "tag": "core_v0.20.1",
+        "published_at": "2026-11-19",
+        "url": "https://github.com/NVIDIA/Megatron-LM/releases/tag/core_v0.20.1"
+      }
+    },
+    {
+      "repo": "Dao-AILab/flash-attention",
+      "group": "训练与框架",
+      "tier": "core",
+      "status": "releases",
+      "error": null,
+      "stars": 25426,
+      "new_releases": [
+        {
+          "tag": "fa4-v4.0.0.beta43",
+          "name": "fa4-v4.0.0.beta43",
+          "published_at": "2026-12-09",
+          "url": "https://github.com/Dao-AILab/flash-attention/releases/tag/fa4-v4.0.0.beta43",
+          "prerelease": true,
+          "flags": [],
+          "summary": "What's Changed * [FA2] Guard zero seqlen_q/seqlen_k before CUDA kernel launches by @doubl3surprise in https://github.com/Dao-AILab/flash-attention/pull/3282 * [CuTe, SM100] Add an FP32-normalizer option for native MXFP8 PV by @drisspg in https://github.com/Dao-AILab/flash-attention/pull/3023 * [CuTe, SM100] Compute the rounded-P PV normalizer with a ones MMA by @drisspg in https://github.com/Dao-AILab/flash-attention/pull/3024 * [CuTe, SM100] Configure the sm_107 native MXFP8 PV schedule by @drisspg in https://github.com/Dao-AILab/flash-attention/pull/3032 * [CuTe, SM100] MLA 1-CTA: wait for the O rescale stores before releasing O by @bastianhagedorn in https://github.com/Dao-AILab/flash-attention/pull/3288 * Fix typos in comments and docs by @JayPokale in https://github.com/Dao-AILab/flash-attention/pull/3314 * [CuTe, SM100] Don't use static persistent scheduling for block-sparse forwar",
+          "breaking": [],
+          "tokens": []
+        }
+      ],
+      "commits": {
+        "count": 0,
+        "samples": []
+      },
+      "chapters": "12-training",
+      "mentions": 194,
+      "note": "注意力内核版本与硬件支持矩阵，直接决定能不能开 FA",
+      "description": "Fast and memory-efficient exact attention"
+    },
+    {
+      "repo": "triton-lang/triton",
+      "group": "编译器与算子",
+      "tier": "core",
+      "status": "commits",
+      "error": null,
+      "stars": 20742,
+      "new_releases": [],
+      "commits": {
+        "count": 50,
+        "samples": [
+          {
+            "sha": "bc04fcf5",
+            "date": "2026-12-12",
+            "message": "[FRONTEND] Require at least 32 K elements for E8M0 dot scales ( 13207)",
+            "url": "https://github.com/triton-lang/triton/commit/bc04fcf55a05acbc9497efdbbea4a7c16e1e17aa"
+          },
+          {
+            "sha": "04c0c16f",
+            "date": "2026-12-11",
+            "message": "[AMD] Account for native MXFP4 accuracy in gfx1250 matmul tests ( 13173)",
+            "url": "https://github.com/triton-lang/triton/commit/04c0c16f55253485b3f3575e642e73387a9f6d73"
+          },
+          {
+            "sha": "aad05e2c",
+            "date": "2026-12-11",
+            "message": "[NVIDIA] Use relaxed shared stores for potentially redundant writers ( 13201)",
+            "url": "https://github.com/triton-lang/triton/commit/aad05e2caeaf003c6f016a047bcec0476d718a21"
+          },
+          {
+            "sha": "dee8e926",
+            "date": "2026-12-11",
+            "message": "[TRITON] Preserve axis hints on reordered splats and broadcasts ( 13212)",
+            "url": "https://github.com/triton-lang/triton/commit/dee8e92648d6896896f194a62986782e089c218d"
+          }
+        ],
+        "truncated": true
+      },
+      "chapters": "08-compiler",
+      "mentions": 389,
+      "note": "第 08 章主线（347 次集中在 08-compiler），语言与后端变更会让算子教程过期",
+      "description": "Development repository for the Triton language and compiler",
+      "latest_release": {
+        "tag": "v3.9.0",
+        "published_at": "2026-10-27",
+        "url": "https://github.com/triton-lang/triton/releases/tag/v3.9.0"
+      }
+    },
+    {
+      "repo": "ThinkParQ/beegfs",
+      "group": "存储",
+      "tier": "core",
+      "status": "no-release",
+      "error": null,
+      "stars": 244,
+      "new_releases": [],
+      "commits": {
+        "count": 0,
+        "samples": [],
+        "truncated": false
+      },
+      "chapters": "05-storage",
+      "mentions": 235,
+      "note": "第 05 章并列主线（228 次）。注意组织是 ThinkParQ，不是 beegfs/beegfs",
+      "description": "Public repository for the BeeGFS Parallel File System",
+      "latest_release": {
+        "tag": "8.4.2",
+        "published_at": "2026-12-03",
+        "url": "https://github.com/ThinkParQ/beegfs/releases/tag/8.4.2"
+      }
+    },
+    {
+      "repo": "xcat2/xcat-core",
+      "group": "装机与系统",
+      "tier": "core",
+      "status": "commits",
+      "error": null,
+      "stars": 402,
+      "new_releases": [],
+      "commits": {
+        "count": 50,
+        "samples": [
+          {
+            "sha": "be21b718",
+            "date": "2026-12-10",
+            "message": "fix(xcat-core): mknetboot dies on the resolver of an IPv6-only Ubuntu node",
+            "url": "https://github.com/xcat2/xcat-core/commit/be21b7184b7092306e13e5e834019af7cdd1a677"
+          },
+          {
+            "sha": "8b5ac160",
+            "date": "2026-12-10",
+            "message": "test(xcat-core): mknetboot dies on the resolver of an IPv6-only Ubuntu node",
+            "url": "https://github.com/xcat2/xcat-core/commit/8b5ac160767cecaee37383b20d51642501a537d3"
+          },
+          {
+            "sha": "580cd754",
+            "date": "2026-12-08",
+            "message": "fix(xcat-core): openEuler repositories point at the EL yum tree",
+            "url": "https://github.com/xcat2/xcat-core/commit/580cd754f4e0e9f810ad0f5f42a935d2e01f74d3"
+          },
+          {
+            "sha": "749c5ef6",
+            "date": "2026-12-08",
+            "message": "fix(xcat-core): test the openEuler repository addresses",
+            "url": "https://github.com/xcat2/xcat-core/commit/749c5ef6e6274d162e5f9d55a9de5ddb2ae608eb"
+          }
+        ],
+        "truncated": true
+      },
+      "chapters": "06-os",
+      "mentions": 202,
+      "note": "第 06 章装机主线（190 次集中在 06-os）",
+      "description": "Code repo for xCAT core packages",
+      "latest_release": {
+        "tag": "2.20.0",
+        "published_at": "2026-11-13",
+        "url": "https://github.com/xcat2/xcat-core/releases/tag/2.20.0"
+      }
+    },
+    {
+      "repo": "apptainer/apptainer",
+      "group": "装机与系统",
+      "tier": "core",
+      "status": "commits",
+      "error": null,
+      "stars": 2046,
+      "new_releases": [],
+      "commits": {
+        "count": 9,
+        "samples": [
+          {
+            "sha": "e98a94c2",
+            "date": "2026-12-11",
+            "message": "Test fakeroot mode 3 with --writable-tmpfs",
+            "url": "https://github.com/apptainer/apptainer/commit/e98a94c2c927f6751630565a58d87226b254869f"
+          },
+          {
+            "sha": "f017d252",
+            "date": "2026-12-11",
+            "message": "Merge pull request 3998 from apptainer/dependabot/go_modules/main/mvdan.cc/sh/v3-3.15.0",
+            "url": "https://github.com/apptainer/apptainer/commit/f017d25258a737ef05b64ca203cc3a59fd118d23"
+          },
+          {
+            "sha": "42c550f0",
+            "date": "2026-12-11",
+            "message": "Merge pull request 3999 from apptainer/dependabot/go_modules/main/github.com/ccoveille/go-safecast/v2-2.1.2",
+            "url": "https://github.com/apptainer/apptainer/commit/42c550f0ad26c02de57536aa7988d09c876b5569"
+          },
+          {
+            "sha": "3dc0f3bd",
+            "date": "2026-12-11",
+            "message": "Merge pull request 3997 from apptainer/dependabot/go_modules/main/golang.org/x/sys-0.51.0",
+            "url": "https://github.com/apptainer/apptainer/commit/3dc0f3bd8b059a1c233b2f753bdb79990fd279fa"
+          }
+        ],
+        "truncated": false
+      },
+      "chapters": "07-cloud",
+      "mentions": 158,
+      "note": "HPC 侧容器事实标准（130 次集中在 07-cloud），与 Docker 的边界是常见问题",
+      "description": "Apptainer: Application containers for Linux",
+      "latest_release": {
+        "tag": "v1.6.0",
+        "published_at": "2026-12-01",
+        "url": "https://github.com/apptainer/apptainer/releases/tag/v1.6.0"
+      }
+    },
+    {
+      "repo": "NVIDIA/dcgm-exporter",
+      "group": "可观测性",
+      "tier": "core",
+      "status": "no-release",
+      "error": null,
+      "stars": 1953,
+      "new_releases": [],
+      "commits": {
+        "count": 0,
+        "samples": [],
+        "truncated": false
+      },
+      "chapters": "04-benchmark",
+      "mentions": 164,
+      "note": "DCGM 提及 164 次（99 次在 04-benchmark）；exporter 的指标口径变化会改监控面板",
+      "description": "NVIDIA hardware telemetry for Prometheus.",
+      "latest_release": {
+        "tag": "4.10.0",
+        "published_at": "2026-11-30",
+        "url": "https://github.com/NVIDIA/dcgm-exporter/releases/tag/4.10.0"
+      }
+    },
+    {
+      "repo": "qdrant/qdrant",
+      "group": "检索与智能体（openaichat.cn）",
+      "tier": "core",
+      "status": "commits",
+      "error": null,
+      "stars": 36002,
+      "new_releases": [],
+      "commits": {
+        "count": 2,
+        "samples": [
+          {
+            "sha": "9195906a",
+            "date": "2026-12-07",
+            "message": "Add CODEOWNERS to protect GitHub workflows ( 11960)",
+            "url": "https://github.com/qdrant/qdrant/commit/9195906acdca6701c8cff9e348e3779ba7be4a9e"
+          },
+          {
+            "sha": "7db256c0",
+            "date": "2026-12-07",
+            "message": "Split debug-tools workflow into build and upload jobs ( 11958)",
+            "url": "https://github.com/qdrant/qdrant/commit/7db256c09acd2e373b55ac50c331670d023b9a77"
+          }
+        ],
+        "truncated": false
+      },
+      "chapters": "04-rag",
+      "mentions": 23,
+      "note": "openaichat.cn 提及最多的单一工具（23 次 / 7 篇，全在 04-rag）。向量库 API 与索引格式变更会直接让第 04 章示例失效",
+      "description": "Qdrant - High-performance, massive-scale Vector Database and Vector Search Engine for the next generation of AI. Also available in the cloud https://cloud.qdrant.io/",
+      "latest_release": {
+        "tag": "v1.20.3",
+        "published_at": "2026-12-01",
+        "url": "https://github.com/qdrant/qdrant/releases/tag/v1.20.3"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+vLLM v0.35.0 有运行时升级、模型与后端删除、参数删除及入口点弃用。影响最大的是 Mamba1 系列模型、DBRX、TeleChat2/3 等模型下线，以及 `--mamba-cache-mode`、`--log-config-file`、`--disable-cascade-attn` 等参数被删；`grpc_server`、`api_server`、`run_batch` 旧入口点已弃用，需迁移到 `vllm serve`/`vllm run_batch`。镜像改用 Python 3.14，挂载的 3.12 扩展需重建。
