@@ -1,0 +1,1531 @@
+{
+  "generated_at": "2026-12-14 06:55 +0000",
+  "since": "2026-12-07",
+  "window_days": 7,
+  "tier": "watch",
+  "stats": {
+    "releases": 39,
+    "release_repos": 14,
+    "errors": 0
+  },
+  "repos": [
+    {
+      "repo": "volcano-sh/volcano",
+      "group": "调度与云原生",
+      "tier": "watch",
+      "status": "commits",
+      "error": null,
+      "stars": 6155,
+      "new_releases": [],
+      "commits": {
+        "count": 8,
+        "samples": [
+          {
+            "sha": "999f7b9c",
+            "date": "2026-12-10",
+            "message": "fix(gangpreempt): preserve plugin ordering and cover ROI in E2E",
+            "url": "https://github.com/volcano-sh/volcano/commit/999f7b9c7d9d736abdbcdcb0f9f3a246af92aa37"
+          },
+          {
+            "sha": "2df69806",
+            "date": "2026-12-03",
+            "message": "fix(gangpreempt): reorder victim bundles by priority and ROI",
+            "url": "https://github.com/volcano-sh/volcano/commit/2df69806fdec5b8e340880ab3cfa4b401875dbfc"
+          },
+          {
+            "sha": "4fc74ae6",
+            "date": "2026-12-08",
+            "message": "test(scheduler): simplify zero-victim placement unit tests",
+            "url": "https://github.com/volcano-sh/volcano/commit/4fc74ae6d160eb4f6078774c77c4dc253bde10d8"
+          },
+          {
+            "sha": "bb9967e8",
+            "date": "2026-12-07",
+            "message": "fix(scheduler): refine zero-victim gang eviction placement",
+            "url": "https://github.com/volcano-sh/volcano/commit/bb9967e8fa3dbee937978d048753d512889b6b54"
+          }
+        ],
+        "truncated": false
+      },
+      "chapters": "07-cloud",
+      "mentions": 6,
+      "note": "K8s 批调度 gang scheduling 的参考实现",
+      "description": "A Cloud Native Batch System (Project under CNCF)",
+      "latest_release": {
+        "tag": "v1.16.1",
+        "published_at": "2026-11-26",
+        "url": "https://github.com/volcano-sh/volcano/releases/tag/v1.16.1"
+      }
+    },
+    {
+      "repo": "kubernetes-sigs/kueue",
+      "group": "调度与云原生",
+      "tier": "watch",
+      "status": "releases",
+      "error": null,
+      "stars": 3268,
+      "new_releases": [
+        {
+          "tag": "v0.21.1",
+          "name": "v0.21.1",
+          "published_at": "2026-12-10",
+          "url": "https://github.com/kubernetes-sigs/kueue/releases/tag/v0.21.1",
+          "prerelease": false,
+          "flags": [
+            "no longer",
+            "removed"
+          ],
+          "summary": "Changes since v0.21.0 : Actions Required Before Upgrading (No, really, you MUST read this before you upgrade) - **Minor releases:** Review the .0 release notes for each new minor version you cross; see: v0.20.0 , v0.21.0 . - Helm: Fixed helm upgrade --reuse-values keeping the previous release's image tags for the Kueue, KueueViz, Kueue Populator and Kueue Priority Booster images. The images now follow the chart's appVersion unless an image tag is set. If your release was installed from a chart published before this fix, --reuse-values keeps the old image tags. For the first upgrade, use --reset-then-reuse-values or set the image tags explicitly. ( 20323, @mbobrovskyi) - Kueue-priority-booster: Fixed a bug where a negative timeSharing.negativeBoost raised the priority of admitted Workloads instead of lowering it. The booster now fails to start when timeSharing.negativeBoost is negative. I",
+          "breaking": [],
+          "tokens": []
+        },
+        {
+          "tag": "v0.20.10",
+          "name": "v0.20.10",
+          "published_at": "2026-12-10",
+          "url": "https://github.com/kubernetes-sigs/kueue/releases/tag/v0.20.10",
+          "prerelease": false,
+          "flags": [
+            "no longer",
+            "removed"
+          ],
+          "summary": "Changes since v0.20.9 : Actions Required Before Upgrading (No, really, you MUST read this before you upgrade) - **Minor releases:** Review the .0 release notes for each new minor version you cross; see: v0.19.0 , v0.20.0 . - **Patch releases:** Review the patch release notes leading up to this version, but *only* within this minor release line; see: v0.20.1 , v0.20.2 , v0.20.3 , v0.20.4 , v0.20.5 , v0.20.6 , v0.20.7 , v0.20.8 , v0.20.9 . - Helm: Fixed helm upgrade --reuse-values keeping the previous release's image tags for the Kueue, KueueViz, Kueue Populator and Kueue Priority Booster images. The images now follow the chart's appVersion unless an image tag is set. If your release was installed from a chart published before this fix, --reuse-values keeps the old image tags. For the first upgrade, use --reset-then-reuse-values or set the image tags explicitly. ( 20324, @mbobrovskyi) - Ku",
+          "breaking": [],
+          "tokens": []
+        }
+      ],
+      "commits": {
+        "count": 0,
+        "samples": []
+      },
+      "chapters": "07-cloud",
+      "mentions": 2,
+      "note": "队列与配额模型，云原生训练平台常用",
+      "description": ":vertical_traffic_light: Kubernetes-native Job Queueing and Scheduling"
+    },
+    {
+      "repo": "kubernetes-sigs/node-feature-discovery",
+      "group": "调度与云原生",
+      "tier": "watch",
+      "status": "commits",
+      "error": null,
+      "stars": 1097,
+      "new_releases": [],
+      "commits": {
+        "count": 19,
+        "samples": [
+          {
+            "sha": "f7dda012",
+            "date": "2026-12-13",
+            "message": "fix(deps): pin api/nfd golang.org/x/net to v0.64.0",
+            "url": "https://github.com/kubernetes-sigs/node-feature-discovery/commit/f7dda0124929a5196094fc65261ba2f5f00c57b7"
+          },
+          {
+            "sha": "284c1607",
+            "date": "2026-12-13",
+            "message": "Merge pull request 2684 from kubernetes-sigs/dependabot/go_modules/api/nfd/master/api-nfd-5d5016114d",
+            "url": "https://github.com/kubernetes-sigs/node-feature-discovery/commit/284c1607fd9dcb1314823a1e70d18a1d9427db6a"
+          },
+          {
+            "sha": "a7aaff60",
+            "date": "2026-12-13",
+            "message": "Merge pull request 2705 from kubernetes-sigs/dependabot/go_modules/master/github.com/opencontainers/runc-1.6.0",
+            "url": "https://github.com/kubernetes-sigs/node-feature-discovery/commit/a7aaff6086f196aef6537a24dbcf34f4fe82eda0"
+          },
+          {
+            "sha": "9d8a8f2f",
+            "date": "2026-12-13",
+            "message": "build(deps): bump github.com/opencontainers/runc from 1.5.3 to 1.6.0",
+            "url": "https://github.com/kubernetes-sigs/node-feature-discovery/commit/9d8a8f2f9d4933b51a2b43120db53e6d512d2b66"
+          }
+        ],
+        "truncated": false
+      },
+      "chapters": "07-cloud",
+      "mentions": 0,
+      "note": "异构节点打标，GPU 与国产加速卡混部时是调度前置条件",
+      "description": "Node feature discovery for Kubernetes",
+      "latest_release": {
+        "tag": "v0.20.1",
+        "published_at": "2026-10-23",
+        "url": "https://github.com/kubernetes-sigs/node-feature-discovery/releases/tag/v0.20.1"
+      }
+    },
+    {
+      "repo": "openucx/ucx",
+      "group": "网络与通信",
+      "tier": "watch",
+      "status": "commits",
+      "error": null,
+      "stars": 1760,
+      "new_releases": [],
+      "commits": {
+        "count": 34,
+        "samples": [
+          {
+            "sha": "cece5869",
+            "date": "2026-12-13",
+            "message": "UCP/PROTO: Select eligible lanes for GPU NIC failover ( 12532)",
+            "url": "https://github.com/openucx/ucx/commit/cece5869560a87524b7dac8e06a9144e4815e2de"
+          },
+          {
+            "sha": "6a9344c4",
+            "date": "2026-12-13",
+            "message": "CODEOWNERS: Add owners for CUDA and IB. ( 12361)",
+            "url": "https://github.com/openucx/ucx/commit/6a9344c4bee0a8d109f369e1c91e64d5195703bd"
+          },
+          {
+            "sha": "e9918380",
+            "date": "2026-12-13",
+            "message": "UCP/DT: Accept SGL rkeys with a previous endpoint configuration ( 12285)",
+            "url": "https://github.com/openucx/ucx/commit/e991838053d82b47335040316be95448513b4160"
+          },
+          {
+            "sha": "b8816ba3",
+            "date": "2026-12-11",
+            "message": "UCT/ROCM: Export dmabuf for VMM buffers ( 12604)",
+            "url": "https://github.com/openucx/ucx/commit/b8816ba31116e947681a2259fb3398b00e59d4a9"
+          }
+        ],
+        "truncated": false
+      },
+      "chapters": "03-cluster",
+      "mentions": 22,
+      "note": "MPI 与 NCCL 之下的传输层，性能调优绕不开",
+      "description": "Unified Communication X  (mailing list - https://elist.ornl.gov/mailman/listinfo/ucx-group)",
+      "latest_release": {
+        "tag": "v1.23.0",
+        "published_at": "2026-11-22",
+        "url": "https://github.com/openucx/ucx/releases/tag/v1.23.0"
+      }
+    },
+    {
+      "repo": "sgl-project/sglang",
+      "group": "推理引擎",
+      "tier": "watch",
+      "status": "commits",
+      "error": null,
+      "stars": 39811,
+      "new_releases": [],
+      "commits": {
+        "count": 50,
+        "samples": [
+          {
+            "sha": "68aa558e",
+            "date": "2026-12-14",
+            "message": "[Fix] mem_cache: Price the prefill window lag only where retirement applies it ( 57692)",
+            "url": "https://github.com/sgl-project/sglang/commit/68aa558e6e57f93a3cc73d1332d3cee48f73d28f"
+          },
+          {
+            "sha": "7130e121",
+            "date": "2026-12-14",
+            "message": "[Refactor] mem_cache: Give window retirement and its price one owner ( 57655)",
+            "url": "https://github.com/sgl-project/sglang/commit/7130e121bb8a740011b88f435be064eee65f254a"
+          },
+          {
+            "sha": "3a518980",
+            "date": "2026-12-14",
+            "message": "[Fix] mem_cache: Credit a streaming turn only with its record's window rows ( 57687)",
+            "url": "https://github.com/sgl-project/sglang/commit/3a518980183b1d6918d773afa9e84fb928b17f22"
+          },
+          {
+            "sha": "e7a6c7ff",
+            "date": "2026-12-14",
+            "message": "[Fix] mem_cache: Count a running request's held window rows in its decode cap ( 57686)",
+            "url": "https://github.com/sgl-project/sglang/commit/e7a6c7ff81d157da87289f0ccbe0d9a52aafca38"
+          }
+        ],
+        "truncated": true
+      },
+      "chapters": "13-inference",
+      "mentions": 14,
+      "note": "前缀缓存、HiCache、投机解码的实现变化；站点提及少但行业权重高",
+      "description": "SGLang is a high-performance serving framework for large language models and multimodal models.",
+      "latest_release": {
+        "tag": "v1.0.0",
+        "published_at": "2026-12-04",
+        "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0"
+      }
+    },
+    {
+      "repo": "deepspeedai/DeepSpeed",
+      "group": "训练与框架",
+      "tier": "watch",
+      "status": "releases",
+      "error": null,
+      "stars": 43439,
+      "new_releases": [
+        {
+          "tag": "v0.20.3",
+          "name": "v0.20.3",
+          "published_at": "2026-12-11",
+          "url": "https://github.com/deepspeedai/DeepSpeed/releases/tag/v0.20.3",
+          "prerelease": false,
+          "flags": [],
+          "summary": "What's Changed * Update version.txt after 0.20.2 release by @tohtana in https://github.com/deepspeedai/DeepSpeed/pull/9186 * fix(zenflow): use optimizer_z3.device instead of hardcoded cuda by @li-lizhe in https://github.com/deepspeedai/DeepSpeed/pull/8524 * Retire stale checkpoint artifacts after replacing a ZeRO export by @ai-yang in https://github.com/deepspeedai/DeepSpeed/pull/8954 * Fix zero_to_fp32 --safe_serialization on models with tied weights by @vineethsaivs in https://github.com/deepspeedai/DeepSpeed/pull/8376 * fix(autotp): supplement replicated_with_grad_allreduce for q/k-norm with transformers < 5.3 ( 9156) by @shotsan in https://github.com/deepspeedai/DeepSpeed/pull/9166 * Publish an approved commit and automate the next version bump by @tohtana in https://github.com/deepspeedai/DeepSpeed/pull/9187 * Remove Jeff Rasley from COMMITTERS.md by @sfc-gh-truwase in https://githu",
+          "breaking": [],
+          "tokens": []
+        }
+      ],
+      "commits": {
+        "count": 0,
+        "samples": []
+      },
+      "chapters": "09-framework",
+      "mentions": 67,
+      "note": "ZeRO 系列与 offload 行为",
+      "description": "DeepSpeed is a deep learning optimization library that makes distributed training and inference easy, efficient, and effective."
+    },
+    {
+      "repo": "NVIDIA/TransformerEngine",
+      "group": "训练与框架",
+      "tier": "watch",
+      "status": "commits",
+      "error": null,
+      "stars": 3636,
+      "new_releases": [],
+      "commits": {
+        "count": 31,
+        "samples": [
+          {
+            "sha": "92daed24",
+            "date": "2026-12-12",
+            "message": "[PyTorch][common] Support row-scaled NVFP4 in te.ops.GroupedLinear ( 4071)",
+            "url": "https://github.com/NVIDIA/TransformerEngine/commit/92daed247e6a2c721f64825e0fb3c9ba3cb28bda"
+          },
+          {
+            "sha": "4885d2cd",
+            "date": "2026-12-11",
+            "message": "[All] Test head_dim 512 cuDNN attention and require cuDNN frontend 1.35.0 ( 3527)",
+            "url": "https://github.com/NVIDIA/TransformerEngine/commit/4885d2cd3ad9074230e30abdb618a3aaedd57a48"
+          },
+          {
+            "sha": "b2cd1da8",
+            "date": "2026-12-11",
+            "message": "[PyTorch] Resolve default split_alignment in BF16 grouped MLP fusion ( 4078)",
+            "url": "https://github.com/NVIDIA/TransformerEngine/commit/b2cd1da8dfe202dcfc32154404badcacb4636fff"
+          },
+          {
+            "sha": "38c2652d",
+            "date": "2026-12-11",
+            "message": "[PyTorch] Replace the extension DType with the Python enum ( 3953)",
+            "url": "https://github.com/NVIDIA/TransformerEngine/commit/38c2652dbb82b0b6ac8566105df8fcd881a1dd13"
+          }
+        ],
+        "truncated": false
+      },
+      "chapters": "11-pretrain",
+      "mentions": 5,
+      "note": "FP8/低精度训练的实际落地口径",
+      "description": "A library for accelerating Transformer models on NVIDIA GPUs, including using 8-bit and 4-bit floating point (FP8 and FP4) precision on Hopper, Ada and Blackwell GPUs, to provide better performance with lower memory utilization in both training and inference.",
+      "latest_release": {
+        "tag": "v2.21.0",
+        "published_at": "2026-11-10",
+        "url": "https://github.com/NVIDIA/TransformerEngine/releases/tag/v2.21.0"
+      }
+    },
+    {
+      "repo": "openxla/xla",
+      "group": "编译器与算子",
+      "tier": "watch",
+      "status": "commits",
+      "error": null,
+      "stars": 4714,
+      "new_releases": [],
+      "commits": {
+        "count": 50,
+        "samples": [
+          {
+            "sha": "1ec38175",
+            "date": "2026-12-14",
+            "message": "Opt XLA CPU host kernel calls out of CFI.",
+            "url": "https://github.com/openxla/xla/commit/1ec38175c429bebd8cde3b82291695285f93609d"
+          },
+          {
+            "sha": "efcc0b0c",
+            "date": "2026-12-13",
+            "message": "Drop constant literals safely when removing HLO instructions.",
+            "url": "https://github.com/openxla/xla/commit/efcc0b0ca7a6c4a5393da9b4e0fcd38a1a628353"
+          },
+          {
+            "sha": "4d874644",
+            "date": "2026-12-13",
+            "message": "Validate operand counts and shape/sharding compatibility for memory annotation, LayoutConstraint, and compute-on-done custom calls in SpmdPartitioningVisitor::H",
+            "url": "https://github.com/openxla/xla/commit/4d874644955eeeda52d79c9b17e85268848e272a"
+          },
+          {
+            "sha": "ab54a47b",
+            "date": "2026-12-13",
+            "message": "Automated Code Change",
+            "url": "https://github.com/openxla/xla/commit/ab54a47b6e06d8fd6e400d573c140b5c1d7282ad"
+          }
+        ],
+        "truncated": true
+      },
+      "chapters": "08-compiler",
+      "mentions": 16,
+      "note": "XLA / PJRT 路线，框架侧编译栈的上游",
+      "description": "A machine learning compiler for GPUs, CPUs, and ML accelerators"
+    },
+    {
+      "repo": "intel/llvm",
+      "group": "编译器与算子",
+      "tier": "watch",
+      "status": "releases",
+      "error": null,
+      "stars": 1563,
+      "new_releases": [
+        {
+          "tag": "nightly-2026-12-14",
+          "name": "DPC++ daily 2026-12-14",
+          "published_at": "2026-12-14",
+          "url": "https://github.com/intel/llvm/releases/tag/nightly-2026-12-14",
+          "prerelease": true,
+          "flags": [],
+          "summary": "Daily build 2026-12-14",
+          "breaking": [],
+          "tokens": []
+        },
+        {
+          "tag": "nightly-2026-12-12",
+          "name": "DPC++ daily 2026-12-12",
+          "published_at": "2026-12-12",
+          "url": "https://github.com/intel/llvm/releases/tag/nightly-2026-12-12",
+          "prerelease": true,
+          "flags": [],
+          "summary": "Daily build 2026-12-12",
+          "breaking": [],
+          "tokens": []
+        },
+        {
+          "tag": "nightly-2026-12-11",
+          "name": "DPC++ daily 2026-12-11",
+          "published_at": "2026-12-11",
+          "url": "https://github.com/intel/llvm/releases/tag/nightly-2026-12-11",
+          "prerelease": true,
+          "flags": [],
+          "summary": "Daily build 2026-12-11",
+          "breaking": [],
+          "tokens": []
+        },
+        {
+          "tag": "nightly-2026-12-10",
+          "name": "DPC++ daily 2026-12-10",
+          "published_at": "2026-12-10",
+          "url": "https://github.com/intel/llvm/releases/tag/nightly-2026-12-10",
+          "prerelease": true,
+          "flags": [],
+          "summary": "Daily build 2026-12-10",
+          "breaking": [],
+          "tokens": []
+        },
+        {
+          "tag": "nightly-2026-12-08",
+          "name": "DPC++ daily 2026-12-08",
+          "published_at": "2026-12-08",
+          "url": "https://github.com/intel/llvm/releases/tag/nightly-2026-12-08",
+          "prerelease": true,
+          "flags": [],
+          "summary": "Daily build 2026-12-08",
+          "breaking": [],
+          "tokens": []
+        }
+      ],
+      "commits": {
+        "count": 0,
+        "samples": []
+      },
+      "chapters": "08-compiler",
+      "mentions": 152,
+      "note": "oneAPI / SYCL 的编译器来源；站点 oneAPI 提及 152 次，但变动节奏慢，周扫足够",
+      "description": "Intel staging area for llvm.org contribution. Home for Intel LLVM-based projects."
+    },
+    {
+      "repo": "ceph/ceph",
+      "group": "存储",
+      "tier": "watch",
+      "status": "commits",
+      "error": null,
+      "stars": 17326,
+      "new_releases": [],
+      "commits": {
+        "count": 50,
+        "samples": [
+          {
+            "sha": "238df8f0",
+            "date": "2026-11-19",
+            "message": "osdc/Objecter: close unused core connections when hints are turned off",
+            "url": "https://github.com/ceph/ceph/commit/238df8f02500e2532235491851771b02cf72720b"
+          },
+          {
+            "sha": "7f827a19",
+            "date": "2026-11-19",
+            "message": "osdc/Objecter: give up on core connections not connecting or answering",
+            "url": "https://github.com/ceph/ceph/commit/7f827a19e520da24b2c09ae0e375ae058948db91"
+          },
+          {
+            "sha": "205063a8",
+            "date": "2026-11-19",
+            "message": "osdc/Objecter: re-register the watches of a core connection that resets",
+            "url": "https://github.com/ceph/ceph/commit/205063a86b36b4d8b3bad41413da0217544d2b4c"
+          },
+          {
+            "sha": "d22decdb",
+            "date": "2026-11-19",
+            "message": "osdc/Objecter: backoffs on core connections are not implemented",
+            "url": "https://github.com/ceph/ceph/commit/d22decdbfac2eac75a42cfe37c560ec11303100b"
+          }
+        ],
+        "truncated": true
+      },
+      "chapters": "05-storage",
+      "mentions": 4,
+      "note": "站点仅 4 次提及，暂未展开；但对象存储在 AI 数据管道里绕不开，先挂着观察",
+      "description": "Ceph is a distributed object, block, and file storage platform"
+    },
+    {
+      "repo": "netbootxyz/netboot.xyz",
+      "group": "装机与系统",
+      "tier": "watch",
+      "status": "commits",
+      "error": null,
+      "stars": 12837,
+      "new_releases": [],
+      "commits": {
+        "count": 10,
+        "samples": [
+          {
+            "sha": "d8e90541",
+            "date": "2026-12-11",
+            "message": "Version bump for netbootxyz/debian-squash:vyos-rolling new tag 2026.12.11-0019-rolling-fea15975",
+            "url": "https://github.com/netbootxyz/netboot.xyz/commit/d8e9054108b23e0ac0e33d7338ae805243c48928"
+          },
+          {
+            "sha": "ee539c16",
+            "date": "2026-12-11",
+            "message": "Version bump for netbootxyz/debian-squash:clonezilla-stable-amd64 new tag 3.3.5-7-0790c10c",
+            "url": "https://github.com/netbootxyz/netboot.xyz/commit/ee539c16de5d44a12a74c9cfe8c4b1e97e498aea"
+          },
+          {
+            "sha": "fc45d86b",
+            "date": "2026-12-11",
+            "message": "Version bump for netbootxyz/debian-squash:clonezilla-testing-amd64 new tag 3.3.5-6-7f56e939",
+            "url": "https://github.com/netbootxyz/netboot.xyz/commit/fc45d86bf4c189cab61399c199a857908e2f9045"
+          },
+          {
+            "sha": "5af3a173",
+            "date": "2026-12-10",
+            "message": "Version bump for netbootxyz/ubuntu-squash:clonezilla-stable-amd64 new tag 20261203-stonking-e29c1458",
+            "url": "https://github.com/netbootxyz/netboot.xyz/commit/5af3a173a37cb2d9310d7582d9ce1fdd43fbf2ec"
+          }
+        ],
+        "truncated": false
+      },
+      "chapters": "06-os",
+      "mentions": 0,
+      "note": "PXE 之外常用的网络引导方案",
+      "description": "Your favorite operating systems in one place.  A network-based bootable operating system installer based on iPXE.",
+      "latest_release": {
+        "tag": "3.0.3",
+        "published_at": "2026-08-29",
+        "url": "https://github.com/netbootxyz/netboot.xyz/releases/tag/3.0.3"
+      }
+    },
+    {
+      "repo": "NVIDIA/nvidia-container-toolkit",
+      "group": "装机与系统",
+      "tier": "watch",
+      "status": "commits",
+      "error": null,
+      "stars": 4678,
+      "new_releases": [],
+      "commits": {
+        "count": 11,
+        "samples": [
+          {
+            "sha": "da5a91b5",
+            "date": "2026-12-03",
+            "message": "Limit the GDS udev mount to the device database",
+            "url": "https://github.com/NVIDIA/nvidia-container-toolkit/commit/da5a91b54ff4d4f0eb125cba6ee461117f38355d"
+          },
+          {
+            "sha": "ad44fb78",
+            "date": "2026-12-11",
+            "message": "Remount the params file tmpfs read-only",
+            "url": "https://github.com/NVIDIA/nvidia-container-toolkit/commit/ad44fb788d00527f2f6e0432122fc456a9a9ab8c"
+          },
+          {
+            "sha": "b0345496",
+            "date": "2026-12-13",
+            "message": "Merge pull request 2271 from cdesiniotis/harden-disable-dev-node-modification-hook",
+            "url": "https://github.com/NVIDIA/nvidia-container-toolkit/commit/b03454968902153b8f0a23d8066f1eaf29b65eb8"
+          },
+          {
+            "sha": "d75464a3",
+            "date": "2026-12-13",
+            "message": "Merge pull request 2278 from cdesiniotis/bump-libnvidia-container-ae551ac",
+            "url": "https://github.com/NVIDIA/nvidia-container-toolkit/commit/d75464a32a01c1e34420e7582dabfb9dfe553881"
+          }
+        ],
+        "truncated": false
+      },
+      "chapters": "04-benchmark",
+      "mentions": 10,
+      "note": "GPU 容器化与设备挂载链路",
+      "description": "Build and run containers leveraging NVIDIA GPUs",
+      "latest_release": {
+        "tag": "v1.20.2",
+        "published_at": "2026-11-17",
+        "url": "https://github.com/NVIDIA/nvidia-container-toolkit/releases/tag/v1.20.2"
+      }
+    },
+    {
+      "repo": "prometheus/prometheus",
+      "group": "可观测性",
+      "tier": "watch",
+      "status": "releases",
+      "error": null,
+      "stars": 68442,
+      "new_releases": [
+        {
+          "tag": "v3.17.0",
+          "name": "3.17.0 / 2026-12-10",
+          "published_at": "2026-12-11",
+          "url": "https://github.com/prometheus/prometheus/releases/tag/v3.17.0",
+          "prerelease": false,
+          "flags": [
+            "deprecat",
+            "no longer",
+            "removed",
+            "revert"
+          ],
+          "summary": "TL;DR <img width=\"1344\" height=\"756\" alt=\"image\" src=\"https://github.com/user-attachments/assets/b6bc79e7-01ce-4c2a-90b9-d653125f5e2f\" / <img width=\"3200\" height=\"1800\" alt=\"image\" src=\"https://github.com/user-attachments/assets/81880ca2-458b-49fb-ac11-d2755297e8c9\" / CHANGELOG - [SECURITY] Build: Bump Go to 1.26.10 (CVE-2026-111943). 20156 - [SECURITY] Dependencies: Bump golang.org/x/net to v0.62.0 (CVE-2026-78661 / GO-2026-6860, CVE-2026-97045 / GO-2026-6866). 20211 - [SECURITY] UI: Fix open redirect in the /graph compatibility redirect, where .. segments in the query string were resolved into the redirect target. 20055 - [CHANGE] Kubernetes SD: __meta_kubernetes_service_loadbalancer_ip is again populated only from spec.loadBalancerIP , reverting the change from 3.15. It is deprecated in favor of __meta_kubernetes_service_loadbalancer_ips and will be removed in Prometheus 4.0. 20411 - ",
+          "breaking": [],
+          "tokens": []
+        },
+        {
+          "tag": "v3.13.7",
+          "name": "3.13.7 / 2026-12-09",
+          "published_at": "2026-12-09",
+          "url": "https://github.com/prometheus/prometheus/releases/tag/v3.13.7",
+          "prerelease": false,
+          "flags": [],
+          "summary": "- [BUGFIX] Container images: Set --platform on per-arch Docker builds so non-amd64 images build and publish properly. 19437",
+          "breaking": [],
+          "tokens": []
+        },
+        {
+          "tag": "v3.17.0-rc.1",
+          "name": "3.17.0-rc.1 / 2026-12-08",
+          "published_at": "2026-12-08",
+          "url": "https://github.com/prometheus/prometheus/releases/tag/v3.17.0-rc.1",
+          "prerelease": true,
+          "flags": [],
+          "summary": "Small rc bump to include big opt-in optimization for remote write users 🤗 <img width=\"3200\" height=\"1800\" alt=\"image\" src=\"https://github.com/user-attachments/assets/81880ca2-458b-49fb-ac11-d2755297e8c9\" / - [FEATURE] Remote Write: Add experimental queue_config.shard_by_labels to shard remote-write queues by configured label values. 20714",
+          "breaking": [],
+          "tokens": []
+        }
+      ],
+      "commits": {
+        "count": 0,
+        "samples": []
+      },
+      "chapters": "07-cloud",
+      "mentions": 81,
+      "note": "指标存储与查询层",
+      "description": "The Prometheus monitoring system and time series database."
+    },
+    {
+      "repo": "prometheus/node_exporter",
+      "group": "可观测性",
+      "tier": "watch",
+      "status": "commits",
+      "error": null,
+      "stars": 14043,
+      "new_releases": [],
+      "commits": {
+        "count": 2,
+        "samples": [
+          {
+            "sha": "d5fab23c",
+            "date": "2026-12-09",
+            "message": "Update common Prometheus files ( 3945)",
+            "url": "https://github.com/prometheus/node_exporter/commit/d5fab23c2d06504418851228c52a1745bee9a200"
+          },
+          {
+            "sha": "0b4b4ee3",
+            "date": "2026-12-10",
+            "message": "docs: Remove retired Go Report Card badge ( 3947)",
+            "url": "https://github.com/prometheus/node_exporter/commit/0b4b4ee317fed34119e466527d079127c030b82c"
+          }
+        ],
+        "truncated": false
+      },
+      "chapters": "07-cloud",
+      "mentions": 9,
+      "note": "节点指标采集，GPU 机器上常与 DCGM 并用",
+      "description": "Exporter for machine metrics",
+      "latest_release": {
+        "tag": "v1.13.1",
+        "published_at": "2026-11-19",
+        "url": "https://github.com/prometheus/node_exporter/releases/tag/v1.13.1"
+      }
+    },
+    {
+      "repo": "grafana/grafana",
+      "group": "可观测性",
+      "tier": "watch",
+      "status": "releases",
+      "error": null,
+      "stars": 78535,
+      "new_releases": [
+        {
+          "tag": "v13.4.0",
+          "name": "13.4.0",
+          "published_at": "2026-12-08",
+          "url": "https://github.com/grafana/grafana/releases/tag/v13.4.0",
+          "prerelease": false,
+          "flags": [
+            "breaking change",
+            "deprecat",
+            "removed"
+          ],
+          "summary": "Download page What's new highlights Security - Security: Fix CVE-2026-88965 Features and enhancements - **Alerting:** Ignore Threshold expression evaluators in rule fingerprint 136385, @yuri-tceretian - **AuthN:** Fetch tenant quota settings (Enterprise) - **BrowseDashboards:** Stop the request per selected search result 139695, @Clarity-89 - **Combobox:** Truncate clipped values with an ellipsis 135856, @Clarity-89 - **Command palette:** Ignore Shift+Enter for result activation 137579, @Clarity-89 - **Dashboards:** Keep ad hoc multi-value operators after a version restore, JSON save or discard 137380, @nicwestvold - **Dashboards:** Restore deleted dashboards when their legacy ID was taken 138152, @Clarity-89 - **Data Source:** Add series_limit option to fail Prometheus queries with too many series 137921, @adamyeats - **Folders:** Enable starred folders for all users 136846, @Clarity-89",
+          "breaking": [
+            "Annotations: Drop deprecated alertId annotations query parameter and add support for alertUID [#135813](https://github.com/grafana/grafana/pull/135813), [@khalilhaji](https://github.com/khalilhaji)"
+          ],
+          "tokens": []
+        },
+        {
+          "tag": "v13.3.3",
+          "name": "13.3.3",
+          "published_at": "2026-12-08",
+          "url": "https://github.com/grafana/grafana/releases/tag/v13.3.3",
+          "prerelease": false,
+          "flags": [],
+          "summary": "Download page What's new highlights Security - Security: Fix CVE-2026-111006 - Security: Fix CVE-2026-88965 Bug fixes - **Homepage:** Fix firing alerts failing to load for users in many teams 139098, [@grafana-writer[bot]](https://github.com/grafana-writer[bot])",
+          "breaking": [],
+          "tokens": []
+        },
+        {
+          "tag": "v13.2.8",
+          "name": "13.2.8",
+          "published_at": "2026-12-08",
+          "url": "https://github.com/grafana/grafana/releases/tag/v13.2.8",
+          "prerelease": false,
+          "flags": [],
+          "summary": "Download page What's new highlights Security - Security: Fix CVE-2026-111006 - Security: Fix CVE-2026-88965 Bug fixes - **Dashboards:** Keep tags set on a new dashboard when saving it 131499, [@grafana-writer[bot]](https://github.com/grafana-writer[bot])",
+          "breaking": [],
+          "tokens": []
+        },
+        {
+          "tag": "v13.1.12",
+          "name": "13.1.12",
+          "published_at": "2026-12-08",
+          "url": "https://github.com/grafana/grafana/releases/tag/v13.1.12",
+          "prerelease": false,
+          "flags": [],
+          "summary": "Download page What's new highlights Security - Security: Fix CVE-2026-111006 - Security: Fix CVE-2026-88965 - Security: Fix CVE-2026-89048",
+          "breaking": [],
+          "tokens": []
+        },
+        {
+          "tag": "v13.0.15",
+          "name": "13.0.15",
+          "published_at": "2026-12-08",
+          "url": "https://github.com/grafana/grafana/releases/tag/v13.0.15",
+          "prerelease": false,
+          "flags": [],
+          "summary": "Download page What's new highlights Security - Security: Fix CVE-2026-111006 - Security: Fix CVE-2026-88965 - Security: Fix CVE-2026-89048",
+          "breaking": [],
+          "tokens": []
+        },
+        {
+          "tag": "v12.4.17",
+          "name": "12.4.17",
+          "published_at": "2026-12-08",
+          "url": "https://github.com/grafana/grafana/releases/tag/v12.4.17",
+          "prerelease": false,
+          "flags": [],
+          "summary": "Download page What's new highlights Security - Security: Fix CVE-2026-111006 - Security: Fix CVE-2026-88965 - Security: Fix CVE-2026-89048",
+          "breaking": [],
+          "tokens": []
+        }
+      ],
+      "commits": {
+        "count": 0,
+        "samples": []
+      },
+      "chapters": "07-cloud",
+      "mentions": 18,
+      "note": "可视化层",
+      "description": "The open and composable observability and data visualization platform. Visualize metrics, logs, and traces from multiple sources like Prometheus, Loki, Elasticsearch, InfluxDB, Postgres and many more."
+    },
+    {
+      "repo": "openbmc/openbmc",
+      "group": "硬件与带外",
+      "tier": "watch",
+      "status": "commits",
+      "error": null,
+      "stars": 2640,
+      "new_releases": [],
+      "commits": {
+        "count": 50,
+        "samples": [
+          {
+            "sha": "8c225c76",
+            "date": "2026-12-14",
+            "message": "bmcweb: srcrev bump cad0e6da6b..c4481bd2fe",
+            "url": "https://github.com/openbmc/openbmc/commit/8c225c76ca7391b7783a3b84f944d563a144c6b6"
+          },
+          {
+            "sha": "b91888d8",
+            "date": "2026-12-14",
+            "message": "libpldm: srcrev bump 0582d98b3c..8d570f4900",
+            "url": "https://github.com/openbmc/openbmc/commit/b91888d8f3b4fef52d4a92b35fa7f01f13a0865c"
+          },
+          {
+            "sha": "1df42721",
+            "date": "2026-12-11",
+            "message": "meta-google: gbmc-bridge: Advertise encoded routes as /125, keep one /124",
+            "url": "https://github.com/openbmc/openbmc/commit/1df42721a96731e602d1be940e79e96dc49652ea"
+          },
+          {
+            "sha": "8fde0615",
+            "date": "2026-12-10",
+            "message": "meta-google: gbmc-bridge: Keep the primary route across uplink re-adds",
+            "url": "https://github.com/openbmc/openbmc/commit/8fde0615dc3ce7ec9797f2608066326a6d79becf"
+          }
+        ],
+        "truncated": true
+      },
+      "chapters": "03-cluster",
+      "mentions": 0,
+      "note": "带外管理栈，BMC 相关运维文章的源头",
+      "description": "OpenBMC Distribution",
+      "latest_release": {
+        "tag": "2.18.0",
+        "published_at": "2025-05-30",
+        "url": "https://github.com/openbmc/openbmc/releases/tag/2.18.0"
+      }
+    },
+    {
+      "repo": "ipmitool/ipmitool",
+      "group": "硬件与带外",
+      "tier": "watch",
+      "status": "no-release",
+      "error": null,
+      "stars": 1640,
+      "new_releases": [],
+      "commits": {
+        "count": 0,
+        "samples": [],
+        "truncated": false
+      },
+      "chapters": "03-cluster",
+      "mentions": 18,
+      "note": "IPMI 操作工具，脚本兼容性会变",
+      "description": "An open-source tool for controlling IPMI-enabled systems",
+      "latest_release": {
+        "tag": "IPMITOOL_1_8_19",
+        "published_at": "2022-08-30",
+        "url": "https://github.com/ipmitool/ipmitool/releases/tag/IPMITOOL_1_8_19"
+      }
+    },
+    {
+      "repo": "coder/code-server",
+      "group": "开发环境",
+      "tier": "watch",
+      "status": "releases",
+      "error": null,
+      "stars": 80082,
+      "new_releases": [
+        {
+          "tag": "v4.150.0",
+          "name": "v4.150.0",
+          "published_at": "2026-12-10",
+          "url": "https://github.com/coder/code-server/releases/tag/v4.150.0",
+          "prerelease": false,
+          "flags": [],
+          "summary": "Code v1.150.0 Changed - Update to Code 1.150.0",
+          "breaking": [],
+          "tokens": []
+        },
+        {
+          "tag": "v4.149.1",
+          "name": "v4.149.1",
+          "published_at": "2026-12-09",
+          "url": "https://github.com/coder/code-server/releases/tag/v4.149.1",
+          "prerelease": false,
+          "flags": [],
+          "summary": "Code v1.149.1 Changed - Update to Code 1.149.1 Added - New flag --app-icon that sets the favicon and PWA icon from a PNG or SVG file, so an instance renamed with --app-name can show a matching icon. Fixed - When the inner code-server process is killed by signal, exit with 128+signal instead of zero. - Previously, when using --proxy-domain , code-server could mistakenly think a domain like vscode.example.com was a sub-domain of a proxy domain like {{port}}.code.example.com , causing it to send a cookie set to code.example.com which the browser rejects on vscode.example.com . The sub-domain matching has been fixed and now code-server will correctly set the domain in this scenario to vscode.example.com . - The install script did not correctly detect if the npm prefix was writable and was always escalating to sudo. It now only does this if the npm prefix is actually unwritable.",
+          "breaking": [],
+          "tokens": []
+        }
+      ],
+      "commits": {
+        "count": 0,
+        "samples": []
+      },
+      "chapters": "07-cloud",
+      "mentions": 13,
+      "note": "集群内 Web IDE（文中以 VSCode/code-server 并称出现 13 次）",
+      "description": "VS Code in the browser"
+    },
+    {
+      "repo": "jupyterhub/jupyterhub",
+      "group": "开发环境",
+      "tier": "watch",
+      "status": "commits",
+      "error": null,
+      "stars": 8371,
+      "new_releases": [],
+      "commits": {
+        "count": 15,
+        "samples": [
+          {
+            "sha": "100d647d",
+            "date": "2026-11-20",
+            "message": "jsx: remove unused duplicate bootstrap",
+            "url": "https://github.com/jupyterhub/jupyterhub/commit/100d647d4a40771633a2658ae1de2c62f600b626"
+          },
+          {
+            "sha": "2ab17c4a",
+            "date": "2026-11-20",
+            "message": "make jsx testing render match real page context",
+            "url": "https://github.com/jupyterhub/jupyterhub/commit/2ab17c4a4b5705d331b8c352c4565511459b7f31"
+          },
+          {
+            "sha": "564b4e8d",
+            "date": "2026-11-20",
+            "message": "jsx: fix npm run hot with updated webpack/express",
+            "url": "https://github.com/jupyterhub/jupyterhub/commit/564b4e8d3dbd55df60cc7f6d9b35e0d6648e6c5d"
+          },
+          {
+            "sha": "8becb922",
+            "date": "2026-12-09",
+            "message": "os.getlogin doesn't work on CI",
+            "url": "https://github.com/jupyterhub/jupyterhub/commit/8becb9226dd48d3ccf54b5b92eff607b5587e1f5"
+          }
+        ],
+        "truncated": false
+      },
+      "chapters": "07-cloud",
+      "mentions": 27,
+      "note": "多用户 Notebook 平台，与 Slurm/K8s 对接方式常变",
+      "description": "Multi-user server for Jupyter notebooks"
+    },
+    {
+      "repo": "lammps/lammps",
+      "group": "科学计算软件",
+      "tier": "watch",
+      "status": "releases",
+      "error": null,
+      "stars": 3163,
+      "new_releases": [
+        {
+          "tag": "stable_30Sep2026_update2",
+          "name": "Update 2 for Stable release 30 September 2026",
+          "published_at": "2026-12-13",
+          "url": "https://github.com/lammps/lammps/releases/tag/stable_30Sep2026_update2",
+          "prerelease": false,
+          "flags": [],
+          "summary": "This is the second update to the 30 September 2026 stable release that fixes bugs and addresses issues that were backported from the development version since the first update. The following individual changes are included: - remove obsolete github workflows that are now replaced by buildbot runs, tweak the remaining ones for speed - updated discussion of release process and the steps used to guarantee source code integrity - create an explicit table of DLL exports to stay within the 64k symbol count limit for a DLL file on Windows. - backport other bugfixes from PR 5293 - backport bugfixes from PR 5040 - backport fixes for memory corruption and truncated element weights of the ML-IAP SO3 descriptor with KOKKOS from PR 5293 - backport fix for NaN forces from a 0/0 in the derivative of the MEAM screening function (seen with meam/kk in mixed precision on GPUs) from PR 5293 - backport fix f",
+          "breaking": [],
+          "tokens": []
+        }
+      ],
+      "commits": {
+        "count": 0,
+        "samples": []
+      },
+      "chapters": "15-ai-science",
+      "mentions": 24,
+      "note": "第 15 章案例工具；GPU 包与 ML-IAP 接口的版本差异",
+      "description": "Public development project of the LAMMPS MD software package"
+    },
+    {
+      "repo": "gromacs/gromacs",
+      "group": "科学计算软件",
+      "tier": "watch",
+      "status": "no-release",
+      "error": null,
+      "stars": 985,
+      "new_releases": [],
+      "commits": {
+        "count": 0,
+        "samples": [],
+        "truncated": false
+      },
+      "chapters": "15-ai-science",
+      "mentions": 18,
+      "note": "分子动力学主力，异构加速路径变化快",
+      "description": "Public/backup repository of the GROMACS molecular simulation toolkit. Please do not mine the metadata blindly; we use https://gitlab.com/gromacs/gromacs for code review and issue tracking."
+    },
+    {
+      "repo": "deepmodeling/deepmd-kit",
+      "group": "AI4S 模型",
+      "tier": "watch",
+      "status": "releases",
+      "error": null,
+      "stars": 2104,
+      "new_releases": [
+        {
+          "tag": "v3.2.1",
+          "name": "v3.2.1",
+          "published_at": "2026-12-09",
+          "url": "https://github.com/deepmodeling/deepmd-kit/releases/tag/v3.2.1",
+          "prerelease": false,
+          "flags": [
+            "breaking change",
+            "deprecat",
+            "removed"
+          ],
+          "summary": "Highlights DPA4.5, DPA4C, and Long-Range / Short-Range Physics - **DPA4.5 models & JAX support**: Introduces **DPA4.5** presets for pt_expt and **JAX** with per-block cutoffs and mixing depth, measured neighborhood density normalization, inversion-equivariant readouts, experimental merge-aware MoE training, compact canonical graph deployment, and JAX training/graph inference including forces, virials, and native-spin magnetic forces ( 6163, 6173). - **DPA4 / DPA4C architecture & performance**: Adds named model presets ( 6009), fixed radial presets ( 6016), multi-block attention and compressed deployment for DPA4C ( 6127), latent-charge long-range modeling (LES/SOG) for DPA4C ( 6116), and analytical short-range ZBL/NLH bridging with contact-based clamping ( 6045, 6147). - **Faster inference and training**: Delivers substantial DPA4/DPA4C CUDA and LAMMPS inference optimizations ( 6001, 611",
+          "breaking": [
+            "refactor: remove DPA4 DeepSpin from PyTorch backends by @OutisLi in https://github.com/deepmodeling/deepmd-kit/pull/6122",
+            "fix(dpa4)!: correct native spin and short-range repulsion in DPA4 and DPA4C by @OutisLi in https://github.com/deepmodeling/deepmd-kit/pull/6147"
+          ],
+          "tokens": []
+        }
+      ],
+      "commits": {
+        "count": 0,
+        "samples": []
+      },
+      "chapters": "15-ai-science",
+      "mentions": 18,
+      "note": " DeePMD 是站点 AI4S 侧少数有落地数字的工具链",
+      "description": "A deep learning package for many-body potential energy representation and molecular dynamics"
+    },
+    {
+      "repo": "google-deepmind/alphafold",
+      "group": "AI4S 模型",
+      "tier": "watch",
+      "status": "no-release",
+      "error": null,
+      "stars": 14980,
+      "new_releases": [],
+      "commits": {
+        "count": 0,
+        "samples": [],
+        "truncated": false
+      },
+      "chapters": "15-ai-science",
+      "mentions": 56,
+      "note": "AI4S 叙事锚点，版本更新常成为选题由头",
+      "description": "Open source code for AlphaFold 2.",
+      "latest_release": {
+        "tag": "v2.3.2",
+        "published_at": "2023-04-05",
+        "url": "https://github.com/google-deepmind/alphafold/releases/tag/v2.3.2"
+      }
+    },
+    {
+      "repo": "huggingface/transformers",
+      "group": "AI4S 模型",
+      "tier": "watch",
+      "status": "releases",
+      "error": null,
+      "stars": 169809,
+      "new_releases": [
+        {
+          "tag": "v5.27.1",
+          "name": "Patch release v5.27.1",
+          "published_at": "2026-12-11",
+          "url": "https://github.com/huggingface/transformers/releases/tag/v5.27.1",
+          "prerelease": false,
+          "flags": [],
+          "summary": "Patch release v5.27.1 This patch fixes a few issues for Inkling 2 and other minor problems. See the full list below: - Keep the Inkling 2 Loop message gates' down_proj out of quantization ( 51740) by @qgallouedec - Move Inkling 2's relative bias and dynamic conv into named functions ( 51374) by @kashif - Pass position_ids to the attention masks of gpt-oss, AFMoE, GraniteMoeHybrid, OPT, XGLM and BioGPT ( 51756) by @qgallouedec - Fix Trainer leaking gradients across epochs with IterableDataset and gradient accumulation ( 51449) by @Kaif10",
+          "breaking": [],
+          "tokens": []
+        },
+        {
+          "tag": "v5.27.0",
+          "name": "Release v5.27.0",
+          "published_at": "2026-12-07",
+          "url": "https://github.com/huggingface/transformers/releases/tag/v5.27.0",
+          "prerelease": false,
+          "flags": [
+            "breaking change"
+          ],
+          "summary": "Release v5.27.0 New Model additions Cohere ASR v2 <img width=\"1920\" height=\"1080\" alt=\"image\" src=\"https://github.com/user-attachments/assets/4002be53-6291-49cf-b76a-702ee4769ee4\" / Cohere ASR v2 is a Conformer encoder-decoder speech recognition model from Cohere and the successor to Cohere ASR. It comes in two sizes, 2.15B parameters and a 0.45B \"nano\" version. It adds rotary position embeddings, QK normalization, SwiGLU feed-forward layers, RMSNorm, and grouped-query attention in the decoder. It transcribes 14 languages, with optional language detection, verbatim or clean transcript modes, long-audio chunking, and word-level timestamps at 10 ms or 80 ms resolution via CTC and word-boundary alignment heads. **Links:** Documentation * Add Cohere ASR v2 ( 51833) by @ebezzam in 51833 Breaking changes * :rotating_light: Granite docling v2 naming ( 51383) by @nassarofficial * 🚨 Raise when Fl",
+          "breaking": [
+            ":rotating_light: Granite docling v2 naming (#51383) by @nassarofficial",
+            "🚨 Raise when Flash Attention would silently drop a mask overlay (#51564) by @albertvillanova",
+            "🚨 Experts: \"auto\" implementation, the default, picks batched_mm or grouped_mm on every forward (#51523) by @IlyasMoutawwakil",
+            "🚨 [CB] Measure forward passes to size the cache (#51031) by @remi-or"
+          ],
+          "tokens": []
+        }
+      ],
+      "commits": {
+        "count": 0,
+        "samples": []
+      },
+      "chapters": "11-pretrain",
+      "mentions": 30,
+      "note": "模型实现的事实标准；新架构进入主干往往先落在这里",
+      "description": "🤗 Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio, and multimodal models, for both inference and training."
+    },
+    {
+      "repo": "elastic/elasticsearch",
+      "group": "检索与智能体（openaichat.cn）",
+      "tier": "watch",
+      "status": "releases",
+      "error": null,
+      "stars": 79491,
+      "new_releases": [
+        {
+          "tag": "v9.6.0",
+          "name": "Elasticsearch 9.6.0",
+          "published_at": "2026-12-07",
+          "url": "https://github.com/elastic/elasticsearch/releases/tag/v9.6.0",
+          "prerelease": false,
+          "flags": [],
+          "summary": "Downloads: https://elastic.co/downloads/elasticsearch Release notes: https://www.elastic.co/docs/release-notes/elasticsearch elasticsearch-9.6.0-release-notes",
+          "breaking": [],
+          "tokens": []
+        }
+      ],
+      "commits": {
+        "count": 0,
+        "samples": []
+      },
+      "chapters": "04-rag",
+      "mentions": 11,
+      "note": "混合检索章节的落地方案（11 次 / 5 篇）。大版本移除 mapping 类型、DSL 变化会影响文中查询写法",
+      "description": "Free and Open Source, Distributed, RESTful Search Engine"
+    },
+    {
+      "repo": "facebookresearch/faiss",
+      "group": "检索与智能体（openaichat.cn）",
+      "tier": "watch",
+      "status": "commits",
+      "error": null,
+      "stars": 42109,
+      "new_releases": [],
+      "commits": {
+        "count": 24,
+        "samples": [
+          {
+            "sha": "2f25f086",
+            "date": "2026-12-12",
+            "message": "Use fused multiply-add in the NEON SQ distance loops ( 6079)",
+            "url": "https://github.com/facebookresearch/faiss/commit/2f25f0866f350703d185e7507d97ecb9ea37149e"
+          },
+          {
+            "sha": "d8d1b0e3",
+            "date": "2026-12-12",
+            "message": "Decode 4-bit and 6-bit SQ codes with NEON instructions ( 6078)",
+            "url": "https://github.com/facebookresearch/faiss/commit/d8d1b0e3d7e7921bd174e93d9908a333dc4e983b"
+          },
+          {
+            "sha": "2bfb420a",
+            "date": "2026-12-11",
+            "message": "Add mmap support for IVFRaBitQSSD RAM batches ( 6065)",
+            "url": "https://github.com/facebookresearch/faiss/commit/2bfb420af38d5da451311be108a2abea7e803ae3"
+          },
+          {
+            "sha": "4ce14d3d",
+            "date": "2026-12-11",
+            "message": "Add Emeans: e-means clustering in C++ ( 6072)",
+            "url": "https://github.com/facebookresearch/faiss/commit/4ce14d3db97c00961b54a90091c365adc690e6d9"
+          }
+        ],
+        "truncated": false
+      },
+      "chapters": "04-rag",
+      "mentions": 9,
+      "note": "索引类型与量化参数的底层参照（9 次 / 3 篇），接口变动会影响性能对比的结论",
+      "description": "A library for efficient similarity search and clustering of dense vectors.",
+      "latest_release": {
+        "tag": "v1.16.1",
+        "published_at": "2026-12-04",
+        "url": "https://github.com/facebookresearch/faiss/releases/tag/v1.16.1"
+      }
+    },
+    {
+      "repo": "explodinggradients/ragas",
+      "group": "检索与智能体（openaichat.cn）",
+      "tier": "watch",
+      "status": "no-release",
+      "error": null,
+      "stars": 16604,
+      "new_releases": [],
+      "commits": {
+        "count": 0,
+        "samples": [],
+        "truncated": false
+      },
+      "chapters": "10-eval-safety",
+      "mentions": 6,
+      "note": "RAG 评测的事实标准（6 次 / 2 篇），指标定义变化会改变文中给出的评测结论",
+      "description": "Supercharge Your LLM Application Evaluations 🚀",
+      "latest_release": {
+        "tag": "v0.4.4",
+        "published_at": "2026-11-14",
+        "url": "https://github.com/vibrantlabsai/ragas/releases/tag/v0.4.4"
+      }
+    },
+    {
+      "repo": "openai/openai-agents-python",
+      "group": "检索与智能体（openaichat.cn）",
+      "tier": "watch",
+      "status": "releases",
+      "error": null,
+      "stars": 31229,
+      "new_releases": [
+        {
+          "tag": "v1.0.0-alpha.6",
+          "name": "OpenAI Agents SDK v1.0.0-alpha.6",
+          "published_at": "2026-12-09",
+          "url": "https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.6",
+          "prerelease": true,
+          "flags": [
+            "breaking change",
+            "deprecat"
+          ],
+          "summary": "Alpha.6 lets you choose a model provider for each agent and sign in locally with ChatGPT. You can keep history on the Responses API or import a text conversation from Classic SQLite. Handoffs can now pass just the conversation's visible messages and trusted runtime guidance. Upgrading **Breaking change in v1.** Alpha.5 limited each run to 10 model calls by default. Alpha.6 has no default limit ( max_turns=None ). A tool or handoff loop can keep running and adding to your costs. Classic still defaults to 10 calls. 6541 To keep the alpha.5 limit, pass max_turns=10 whenever you call run() or stream() on an agent or session. For example, change await agent.run(prompt) to await agent.run(prompt, max_turns=10) . Set a finite limit for untrusted prompts. Handoffs share the limit. Each model call counts once, even if it requests several tools. The limit excludes native child agents and resets on",
+          "breaking": [],
+          "tokens": []
+        },
+        {
+          "tag": "v0.27.0",
+          "name": "v0.27.0",
+          "published_at": "2026-12-09",
+          "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.27.0",
+          "prerelease": false,
+          "flags": [
+            "breaking change"
+          ],
+          "summary": "0.27.0 (2026-12-09) Features * **realtime:** include the call ID in tool start and end events ( 6450) (383b222) * **tracing:** let processors opt in to function tool call IDs ( 6526) (82a5816) Bug Fixes * **ci:** disable persisted checkout credentials in test jobs ( 6328) (b5ee3d5) * close sequential MCP connections in reverse order after a retry ( 6512) (28eba92) * **deps-dev:** bump aiosqlite from 0.21.0 to 0.22.1 ( 6551) (5c0bcd3) * **deps-dev:** bump fastapi from 0.162.2 to 0.162.5 ( 6552) (38e4012) * **deps-dev:** bump mkdocs-static-i18n from 1.3.0 to 1.3.1 ( 6553) (aebf996) * **deps-dev:** bump mypy from 1.17.1 to 2.4.1 ( 6204) (e909183) * **deps-dev:** bump playwright from 1.63.0 to 1.65.2 ( 6202) (5538dc9) * **deps-dev:** bump pyright from 1.1.408 to 1.1.414 ( 6203) (35960d3) * **deps:** update fastapi requirement from &gt;=0.162.2 to &gt;=0.163.1 in /examples/realtime/twilio_sip",
+          "breaking": [],
+          "tokens": []
+        },
+        {
+          "tag": "v1.0.0-alpha.5",
+          "name": "OpenAI Agents SDK v1.0.0-alpha.5",
+          "published_at": "2026-12-07",
+          "url": "https://github.com/openai/openai-agents-python/releases/tag/v1.0.0-alpha.5",
+          "prerelease": true,
+          "flags": [],
+          "summary": "OpenAI Agents SDK v1.0.0-alpha.5 Sandbox commands and command hooks can now read variables such as DOCKER_HOST from the executor. Set inherit_env=\"all\" on Sandbox when you create or restore a session. The default, \"core\" , still limits which variables commands inherit. Use \"all\" only if commands the model runs may read the executor's tool credentials. The SDK excludes reserved SDK and runtime variables. Stdio MCP servers use separate environment settings. Highlights - Pass a Pydantic model as output_type to validate the answer and read the typed value from result.final_output . Use result.output_text for the original text. - Hand off a conversation to a named agent or register native subagent roles. Use usage.turn_with_subagents to include native subagent tokens in the turn total. - Check user input, tool calls, and final answers with guardrails. Use RunHooks to observe model requests, r",
+          "breaking": [],
+          "tokens": []
+        }
+      ],
+      "commits": {
+        "count": 0,
+        "samples": []
+      },
+      "chapters": "05-agent",
+      "mentions": 6,
+      "note": "Agent 章节的参考实现（6 次 / 4 篇），handoff、guardrail 等 API 仍在快速变动",
+      "description": "A lightweight, powerful framework for multi-agent workflows"
+    },
+    {
+      "repo": "huggingface/sentence-transformers",
+      "group": "检索与智能体（openaichat.cn）",
+      "tier": "watch",
+      "status": "commits",
+      "error": null,
+      "stars": 19376,
+      "new_releases": [],
+      "commits": {
+        "count": 3,
+        "samples": [
+          {
+            "sha": "901925bb",
+            "date": "2026-12-11",
+            "message": "[docs] Replace two dead links in the parallel-sentence-mining and Quora examples ( 4557)",
+            "url": "https://github.com/huggingface/sentence-transformers/commit/901925bbb8166ed4cf0a09fddc47a027dbd270f6"
+          },
+          {
+            "sha": "6025f18a",
+            "date": "2026-12-10",
+            "message": "Preserve code_revision when loading the backbone ( 4554)",
+            "url": "https://github.com/huggingface/sentence-transformers/commit/6025f18a10b3cbccdd9e190774185fd27f81257e"
+          },
+          {
+            "sha": "a38bfbca",
+            "date": "2026-12-11",
+            "message": "Bump astral-sh/setup-uv from 10.4.0 to 10.4.2 in the actions group ( 4562)",
+            "url": "https://github.com/huggingface/sentence-transformers/commit/a38bfbca907ebd8e96a73a22efa45b3a66028bad"
+          }
+        ],
+        "truncated": false
+      },
+      "chapters": "04-rag",
+      "mentions": 3,
+      "note": "向量化流程的默认选择（3 次 / 3 篇），v3 之后训练与推理接口都换过",
+      "description": "State-of-the-Art Embeddings, Retrieval, and Reranking",
+      "latest_release": {
+        "tag": "v6.3.0",
+        "published_at": "2026-11-11",
+        "url": "https://github.com/huggingface/sentence-transformers/releases/tag/v6.3.0"
+      }
+    },
+    {
+      "repo": "pgvector/pgvector",
+      "group": "检索与智能体（openaichat.cn）",
+      "tier": "watch",
+      "status": "commits",
+      "error": null,
+      "stars": 24020,
+      "new_releases": [],
+      "commits": {
+        "count": 25,
+        "samples": [
+          {
+            "sha": "0deb5b5b",
+            "date": "2026-12-11",
+            "message": "Added instructions for pacman [skip ci]",
+            "url": "https://github.com/pgvector/pgvector/commit/0deb5b5be26c07d5189ccf0a0246e3a2f1f002ab"
+          },
+          {
+            "sha": "d31e0ef6",
+            "date": "2026-12-10",
+            "message": "Fixed flaky test [skip ci]",
+            "url": "https://github.com/pgvector/pgvector/commit/d31e0ef628862a75238006581597b2505cf203fd"
+          },
+          {
+            "sha": "dbc61b5b",
+            "date": "2026-12-10",
+            "message": "Fixed CI",
+            "url": "https://github.com/pgvector/pgvector/commit/dbc61b5b12e936252ca52e4a260ed602bde184e8"
+          },
+          {
+            "sha": "afb4c642",
+            "date": "2026-12-10",
+            "message": "Updated changelog [skip ci]",
+            "url": "https://github.com/pgvector/pgvector/commit/afb4c642972b17472e47d80641f049255c6a8ab7"
+          }
+        ],
+        "truncated": false
+      },
+      "chapters": "12-industry",
+      "mentions": 2,
+      "note": "用 PostgreSQL 做检索的常见方案（2 次 / 2 篇），索引算子类名与距离函数需与版本对齐",
+      "description": "Open-source vector similarity search for Postgres"
+    },
+    {
+      "repo": "langchain-ai/langchain",
+      "group": "检索与智能体（openaichat.cn）",
+      "tier": "watch",
+      "status": "releases",
+      "error": null,
+      "stars": 150767,
+      "new_releases": [
+        {
+          "tag": "langchain-openai==1.8.9",
+          "name": "langchain-openai==1.8.9",
+          "published_at": "2026-12-12",
+          "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-openai%3D%3D1.8.9",
+          "prerelease": false,
+          "flags": [],
+          "summary": "Changes since langchain-openai==1.8.8 test(openai): pin test_tool_use to Chat Completions ( 42427) test(openai): replace retired gpt-5-nano integration model ( 42426) release(openai): 1.8.9 ( 42424) chore(core): bump LangSmith and LangGraph SDK minimums ( 42383) feat(openai): require a finish signal by default on OpenAI's own API ( 42351)",
+          "breaking": [],
+          "tokens": []
+        },
+        {
+          "tag": "langchain-mistralai==1.2.1",
+          "name": "langchain-mistralai==1.2.1",
+          "published_at": "2026-12-11",
+          "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-mistralai%3D%3D1.2.1",
+          "prerelease": false,
+          "flags": [],
+          "summary": "Changes since langchain-mistralai==1.2.0 release(mistralai): 1.2.1 ( 42402) fix(mistralai): merge streamed tool call deltas at index 0 ( 42399) chore(core): bump LangSmith and LangGraph SDK minimums ( 42383) chore(deps): bump filelock from 4.2.5 to 4.3.0 in /libs/partners/mistralai ( 42308) refactor: cleanups after Python 3.10 removal ( 41860) chore(model-profiles): refresh model profile data ( 42259) chore(model-profiles): refresh model profile data ( 42230) chore(model-profiles): refresh model profile data ( 42214) chore(model-profiles): refresh model profile data ( 42203) chore(model-profiles): refresh model profile data ( 42085) chore(model-profiles): refresh model profile data ( 42062) release(standard-tests): 1.2.0 ( 41996) fix(mistralai): configure structured output in integration tests ( 41888)",
+          "breaking": [],
+          "tokens": []
+        },
+        {
+          "tag": "langchain-fireworks==1.8.1",
+          "name": "langchain-fireworks==1.8.1",
+          "published_at": "2026-12-11",
+          "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-fireworks%3D%3D1.8.1",
+          "prerelease": false,
+          "flags": [],
+          "summary": "Changes since langchain-fireworks==1.8.0 release(fireworks): 1.8.1 ( 42425) chore(model-profiles): refresh model profile data ( 42395) chore(model-profiles): refresh model profile data ( 42374) chore(core): bump LangSmith and LangGraph SDK minimums ( 42383) feat(fireworks): require a finish signal by default ( 42352) chore(model-profiles): refresh model profile data ( 42282) refactor: cleanups after Python 3.10 removal ( 41860) chore(model-profiles): refresh model profile data ( 42259) chore(model-profiles): refresh model profile data ( 42230) chore(model-profiles): refresh model profile data ( 42214) chore(model-profiles): refresh model profile data ( 42203) chore(model-profiles): refresh model profile data ( 42107) chore(model-profiles): refresh model profile data ( 42085)",
+          "breaking": [],
+          "tokens": []
+        },
+        {
+          "tag": "langchain-anthropic==1.9.1",
+          "name": "langchain-anthropic==1.9.1",
+          "published_at": "2026-12-11",
+          "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-anthropic%3D%3D1.9.1",
+          "prerelease": false,
+          "flags": [],
+          "summary": "Changes since langchain-anthropic==1.9.0 release(anthropic): 1.9.1 ( 42423) chore(core): bump LangSmith and LangGraph SDK minimums ( 42383) feat(anthropic): require a finish signal by default on Anthropic's own API ( 42365)",
+          "breaking": [],
+          "tokens": []
+        },
+        {
+          "tag": "langchain==1.6.0",
+          "name": "langchain==1.6.0",
+          "published_at": "2026-12-10",
+          "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.6.0",
+          "prerelease": false,
+          "flags": [],
+          "summary": "Changes since langchain==1.5.3 release(langchain): 1.6.0 ( 42378) chore(core): bump LangSmith and LangGraph SDK minimums ( 42383) feat(langchain): add native tool search mode ( 42248) feat(langchain): search tools added per user in ToolSearchMiddleware ( 42213) feat(langchain): add search-only loading to tool search ( 42208) feat(langchain): add dispatch loading to tool search ( 42057) feat(langchain): add embedding retriever for tool search ( 42056) feat(langchain): add client-side tool search middleware ( 42055) fix(langchain): run only pending tool calls on jump_to=\"tools\" ( 41023) feat(langchain): add fallback_on to ModelFallbackMiddleware ( 42349)",
+          "breaking": [],
+          "tokens": []
+        },
+        {
+          "tag": "langchain-core==1.9.4",
+          "name": "langchain-core==1.9.4",
+          "published_at": "2026-12-10",
+          "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.4",
+          "prerelease": false,
+          "flags": [],
+          "summary": "Changes since langchain-core==1.9.3 release(core): 1.9.4 ( 42386) chore(core): bump LangSmith and LangGraph SDK minimums ( 42383)",
+          "breaking": [],
+          "tokens": []
+        },
+        {
+          "tag": "langchain==1.5.3",
+          "name": "langchain==1.5.3",
+          "published_at": "2026-12-09",
+          "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.5.3",
+          "prerelease": false,
+          "flags": [],
+          "summary": "Changes since langchain==1.5.2 release(langchain): 1.5.3 ( 42354) chore(langchain): allow langgraph 1.3 ( 42353) feat(core): raise IncompleteStreamError when a stream ends without a finish signal ( 42321) feat(langchain): time out stalled MCP calls and return failures to the model ( 42249) fix(openai): send strict: false on Responses tools when strict is unset ( 42311) chore(deps): bump filelock from 4.2.5 to 4.3.0 in /libs/langchain_v1 ( 42295) refactor: cleanups after Python 3.10 removal ( 41860) test(langchain,langchain-classic): expect anthropic_auth_token in model dumps ( 42251) feat(core): give every BaseMessage an id by default ( 42073) test(langchain): decouple configurable model tests from token defaults ( 42227) fix(core,langchain,langchain-classic,anthropic,openrouter): replace retiring Claude 4.5 models ( 42053) release(standard-tests): 1.2.0 ( 41996) release(text-splitters):",
+          "breaking": [],
+          "tokens": []
+        },
+        {
+          "tag": "langchain-core==1.9.3",
+          "name": "langchain-core==1.9.3",
+          "published_at": "2026-12-09",
+          "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.3",
+          "prerelease": false,
+          "flags": [],
+          "summary": "Changes since langchain-core==1.9.2 release(core): 1.9.3 ( 42369) docs(core): mark finish-signal APIs as added in langchain-core 1.9.3 ( 42364) feat(core): raise IncompleteStreamError when a stream ends without a finish signal ( 42321) fix(core): keep cancel message when ending cancelled agenerate runs ( 42312) fix(core): forward image detail in convert_to_openai_image_block ( 42290) feat(core): accept a single message as model input ( 42301)",
+          "breaking": [],
+          "tokens": []
+        },
+        {
+          "tag": "langchain==1.5.3.dev2",
+          "name": "langchain==1.5.3.dev2",
+          "published_at": "2026-12-08",
+          "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.5.3.dev2",
+          "prerelease": false,
+          "flags": [
+            "revert"
+          ],
+          "summary": "Changes since langchain==1.5.2 release(langchain): 1.5.3.dev2 Merge byhow/langchain/tool-search-5-per-user-tools into ccurme/langchain/tool-search-8-native Merge byhow/langchain/tool-search-4-search-only into byhow/langchain/tool-search-5-per-user-tools Merge byhow/langchain/tool-search-3-dispatch into byhow/langchain/tool-search-4-search-only Merge byhow/langchain/tool-search-2-embeddings into byhow/langchain/tool-search-3-dispatch Merge byhow/langchain/tool-search-1-core into byhow/langchain/tool-search-2-embeddings Merge master into byhow/langchain/tool-search-1-core docs(langchain): clarify empty catalog in prepare_request by mode feat(langchain): add prepare_request hook to ToolSearchMiddleware fix(langchain): pass native tool search through when nothing is deferred fix(openai): send strict: false on Responses tools when strict is unset ( 42311) chore(deps): bump filelock from 4.2.5",
+          "breaking": [],
+          "tokens": []
+        },
+        {
+          "tag": "langchain-openai==1.8.8",
+          "name": "langchain-openai==1.8.8",
+          "published_at": "2026-12-07",
+          "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-openai%3D%3D1.8.8",
+          "prerelease": false,
+          "flags": [],
+          "summary": "Changes since langchain-openai==1.8.7 release(openai): 1.8.8 ( 42313) fix(openai): send strict: false on Responses tools when strict is unset ( 42311)",
+          "breaking": [],
+          "tokens": []
+        }
+      ],
+      "commits": {
+        "count": 0,
+        "samples": []
+      },
+      "chapters": "04-rag",
+      "mentions": 0,
+      "note": "站内暂未出现（0 次），按规划将成为 RAG 与 Agent 章节的主线框架；接口变更频繁，先纳入观察",
+      "description": "The agent engineering platform."
+    },
+    {
+      "repo": "run-llama/llama_index",
+      "group": "检索与智能体（openaichat.cn）",
+      "tier": "watch",
+      "status": "no-release",
+      "error": null,
+      "stars": 53256,
+      "new_releases": [],
+      "commits": {
+        "count": 0,
+        "samples": [],
+        "truncated": false
+      },
+      "chapters": "04-rag",
+      "mentions": 0,
+      "note": "站内暂未出现（0 次），检索/索引抽象层常用选择，预留观察",
+      "description": "LlamaIndex is the document processing platform for AI",
+      "latest_release": {
+        "tag": "v0.14.26",
+        "published_at": "2026-11-13",
+        "url": "https://github.com/run-llama/llama_index/releases/tag/v0.14.26"
+      }
+    },
+    {
+      "repo": "langgenius/dify",
+      "group": "检索与智能体（openaichat.cn）",
+      "tier": "watch",
+      "status": "releases",
+      "error": null,
+      "stars": 163015,
+      "new_releases": [
+        {
+          "tag": "1.21.0",
+          "name": "v1.21.0",
+          "published_at": "2026-12-11",
+          "url": "https://github.com/langgenius/dify/releases/tag/1.21.0",
+          "prerelease": false,
+          "flags": [
+            "breaking change",
+            "removed"
+          ],
+          "summary": "**Dify 1.21.0 opens your workspace to personal agents, external A2A agents, and tighter Agent guardrails.** Connect MCP hosts directly to Dify's OpenAPI endpoints, export app and Agent logs as CSV, and control Chatflow Agent sessions and per-tool call limits. Opt-in deployments can also try **External Agents (BYOA)** to orchestrate A2A agents inside workflows. Breaking Changes · New Features · Improvements · Security Enhancements & Bug Fixes · Configuration and Integration Changes · Database Migrations · Upgrade Guide Breaking Changes [!WARNING] Review these breaking changes before upgrading to **1.21.0**. * **Fail-closed Agent control-plane authentication ( DIFY_AGENT_API_TOKEN ):** Protected dify-agent routes ( /runs* , /execution-bindings* , /home-snapshots* , /execution-bindings/files/* , /internal/e2b/usage/collect ) now reject requests with HTTP 503 when DIFY_AGENT_API_TOKEN is uns",
+          "breaking": [],
+          "tokens": []
+        }
+      ],
+      "commits": {
+        "count": 0,
+        "samples": []
+      },
+      "chapters": "05-agent",
+      "mentions": 0,
+      "note": "站内暂未出现（0 次），可视化编排与知识库落地常被拿来对比，预留观察",
+      "description": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack."
+    },
+    {
+      "repo": "infiniflow/ragflow",
+      "group": "检索与智能体（openaichat.cn）",
+      "tier": "watch",
+      "status": "releases",
+      "error": null,
+      "stars": 95522,
+      "new_releases": [
+        {
+          "tag": "v1.1.0",
+          "name": "v1.1.0",
+          "published_at": "2026-12-07",
+          "url": "https://github.com/infiniflow/ragflow/releases/tag/v1.1.0",
+          "prerelease": false,
+          "flags": [
+            "deprecat",
+            "no longer",
+            "revert"
+          ],
+          "summary": "v1.1.0 Released on Dec 7, 2026 Highlights 1. UI redesign: The redesigned interface is easier to use. 2. Model support: Added support for MiniMax M3.1-Flash, MiniMax M4, Unlimited-OCR-2, and PaddleOCR-VL-1.8. 3. Integrations: Added 12 model providers and 3 web search providers. 4. Deployment: Added a standalone single process mode that simplifies deployment and uses fewer resources. What's Changed * fix(web): add missing skill space dialog i18n strings by @severus0044 in https://github.com/infiniflow/ragflow/pull/22111 * fix(embedding): isolate dataset fallbacks from cached model lookups by @6ba3i in https://github.com/infiniflow/ragflow/pull/22103 * feat(config): add ingestion-log config hook for EE ClickHouse sink by @xugangqiang in https://github.com/infiniflow/ragflow/pull/22105 * fix(parser): support remove_toc and remove_header_footer in DOCParser by @ccclucky in https://github.com/",
+          "breaking": [],
+          "tokens": []
+        }
+      ],
+      "commits": {
+        "count": 0,
+        "samples": []
+      },
+      "chapters": "04-rag",
+      "mentions": 0,
+      "note": "站内暂未出现（0 次），文档解析 + 检索一体化方案，预留观察",
+      "description": "RAGFlow is an agent-native database: a Retrieval-Augmented Generation (RAG) engine that grew into context infrastructure."
+    }
+  ]
+}
