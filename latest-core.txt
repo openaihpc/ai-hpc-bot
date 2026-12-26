@@ -1,0 +1,1 @@
+vllm v0.36.0 有参数弃用与组件移除，qdrant v1.21.0 预告 Docker 镜像将改为 distroless。vllm 中 `LLM(chat_template=...)` 弃用，需改用 `ChatTemplateConfig`；Rust 前端的 gRPC `Render` 服务被移除，`gptq_gemm` 与 `ExllamaLinearKernel` 由 Humming 取代。qdrant 的 1.22.0 镜像将失去 shell，依赖 shell 的启动脚本需调整。
